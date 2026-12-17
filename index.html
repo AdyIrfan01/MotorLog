@@ -61,14 +61,14 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/20 selection:text-amber-900">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col overflow-x-clip selection:bg-amber-500/20 selection:text-amber-900">
 
   <!-- Top Garage Header Bar -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 w-full overflow-x-clip">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 space-y-2.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 min-w-0">
         <!-- Brand Identity -->
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 min-w-0">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/25 shrink-0">
               <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -76,13 +76,13 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <h1 class="text-base sm:text-xl font-bold tracking-tight text-white truncate">MotoLog</h1>
                 <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">
                   Bike &amp; Car
                 </span>
               </div>
-              <p class="text-[11px] sm:text-xs text-slate-400 truncate">Dual-vehicle maintenance checklist &amp; oil reminders</p>
+              <p class="text-[11px] sm:text-xs text-slate-400 truncate">Maintenance checklist &amp; oil reminders</p>
             </div>
           </div>
 
@@ -90,9 +90,9 @@
           <button
             type="button"
             onclick="openEntryModal()"
-            class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-xs shadow-md shadow-orange-600/20 active:scale-[0.98] transition shrink-0 cursor-pointer"
+            class="lg:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-xs shadow-md shadow-orange-600/20 active:scale-[0.98] transition shrink-0 cursor-pointer"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
               <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
             </svg>
             <span>Add Log</span>
@@ -100,14 +100,14 @@
         </div>
 
         <!-- Global Configuration Controls: Unit, Currency, Active Vehicle Oil Interval, Primary CTA -->
-        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
+        <div class="grid grid-cols-12 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 w-full lg:w-auto">
           <!-- Distance Unit Toggle -->
-          <div class="inline-flex items-center justify-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80" role="group" aria-label="Distance Unit">
+          <div class="col-span-3 sm:col-span-auto inline-flex items-center justify-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 min-w-0" role="group" aria-label="Distance Unit">
             <button
               type="button"
               id="unit-km-btn"
               onclick="setUnit('km')"
-              class="flex-1 sm:flex-initial px-2 py-1 rounded-lg text-xs font-semibold transition"
+              class="flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition"
             >
               KM
             </button>
@@ -115,19 +115,19 @@
               type="button"
               id="unit-mi-btn"
               onclick="setUnit('mi')"
-              class="flex-1 sm:flex-initial px-2 py-1 rounded-lg text-xs font-semibold transition"
+              class="flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition"
             >
               MI
             </button>
           </div>
 
           <!-- Currency Selector -->
-          <label class="inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs">
+          <label class="col-span-4 sm:col-span-auto inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs min-w-0">
             <span class="text-slate-400 font-medium hidden sm:inline">Currency</span>
             <select
               id="currency-select"
               onchange="setCurrency(this.value)"
-              class="w-full sm:w-auto bg-transparent text-white font-semibold focus:outline-none cursor-pointer"
+              class="w-full sm:w-auto bg-transparent text-white font-semibold focus:outline-none cursor-pointer truncate"
             >
               <option value="RM" class="bg-slate-900 text-white">RM (MYR)</option>
               <option value="$" class="bg-slate-900 text-white">$ (USD)</option>
@@ -136,9 +136,9 @@
             </select>
           </label>
 
-          <!-- Oil Change Interval Input (for selected vehicle, or Bike when in All mode) -->
-          <label class="inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs">
-            <span id="oil-interval-prefix" class="text-slate-400 font-medium whitespace-nowrap">Bike Oil</span>
+          <!-- Oil Change Interval Input -->
+          <label class="col-span-5 sm:col-span-auto inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs min-w-0">
+            <span id="oil-interval-prefix" class="text-slate-400 font-medium truncate">Bike Oil</span>
             <input
               type="number"
               id="oil-interval-input"
@@ -146,17 +146,17 @@
               max="100000"
               step="500"
               onchange="setOilInterval(this.value)"
-              class="w-14 sm:w-16 bg-slate-900/80 text-amber-300 font-semibold rounded-md px-1 py-0.5 border border-slate-700 focus:outline-none focus:border-amber-400 text-right"
+              class="w-12 sm:w-16 bg-slate-900/80 text-amber-300 font-semibold rounded-md px-1 py-0.5 border border-slate-700 focus:outline-none focus:border-amber-400 text-right shrink-0"
               title="Oil change interval for the selected vehicle"
             />
-            <span id="interval-unit-label" class="text-slate-400 font-semibold">km</span>
+            <span id="interval-unit-label" class="text-slate-400 font-semibold shrink-0">km</span>
           </label>
 
           <!-- Desktop Primary CTA -->
           <button
             type="button"
             onclick="openEntryModal()"
-            class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-orange-600/20 active:scale-[0.99] transition cursor-pointer"
+            class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-orange-600/20 active:scale-[0.99] transition cursor-pointer shrink-0"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
               <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
@@ -167,13 +167,13 @@
       </div>
 
       <!-- Vehicle Switcher Bar -->
-      <div class="pt-2 border-t border-slate-800/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 gap-1" role="group" aria-label="Vehicle Filter">
+      <div class="pt-2 border-t border-slate-800/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
+        <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 gap-1 min-w-0" role="group" aria-label="Vehicle Filter">
           <button
             type="button"
             id="view-all-btn"
             onclick="setActiveVehicleView('all')"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
           >
             All Rides
           </button>
@@ -181,7 +181,7 @@
             type="button"
             id="view-moto-btn"
             onclick="setActiveVehicleView('moto')"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
           >
             Motorbike
           </button>
@@ -189,7 +189,7 @@
             type="button"
             id="view-car-btn"
             onclick="setActiveVehicleView('car')"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
           >
             Car
           </button>
@@ -198,13 +198,13 @@
         <button
           type="button"
           onclick="openVehicleSettingsModal()"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer self-start sm:self-auto max-w-full truncate"
         >
-          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          <span>Edit Bike &amp; Car Names / Intervals</span>
+          <span class="truncate">Edit Bike &amp; Car Names / Intervals</span>
         </button>
       </div>
     </div>
@@ -229,16 +229,16 @@
   </div>
 
   <!-- Main Workspace Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 min-w-0">
 
     <!-- 1. Top Summary Cards -->
     <section aria-label="Maintenance Summary Metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
       <!-- Card 1: Latest Odometer -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-2">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between min-w-0">
+        <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p id="stat-odometer-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Latest Odometer</p>
-            <p id="stat-latest-odometer" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">0 km</p>
+            <p id="stat-odometer-label" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Latest Odometer</p>
+            <p id="stat-latest-odometer" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">0 km</p>
           </div>
           <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -253,11 +253,11 @@
       </div>
 
       <!-- Card 2: Total Spent -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-2">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between min-w-0">
+        <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Spend</p>
-            <p id="stat-total-spent" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">RM 0.00</p>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Total Spend</p>
+            <p id="stat-total-spent" class="text-base sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">RM 0.00</p>
           </div>
           <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -272,11 +272,11 @@
       </div>
 
       <!-- Card 3: Service Logs & Checklist -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-2">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between min-w-0">
+        <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Service Logs</p>
-            <p id="stat-log-count" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">0</p>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Service Logs</p>
+            <p id="stat-log-count" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">0</p>
           </div>
           <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -292,11 +292,11 @@
       </div>
 
       <!-- Card 4: Next Oil Service Reminder -->
-      <div id="oil-reminder-card" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition">
-        <div class="flex items-start justify-between gap-2">
+      <div id="oil-reminder-card" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0">
+        <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p id="stat-oil-card-title" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Next Oil Service</p>
-            <p id="stat-next-oil-odometer" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">—</p>
+            <p id="stat-oil-card-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Next Oil Service</p>
+            <p id="stat-next-oil-odometer" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">—</p>
           </div>
           <div id="oil-icon-badge" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -314,7 +314,7 @@
     </section>
 
     <!-- 2. Search, Filter, Sort & Data Toolbar -->
-    <section aria-label="Search and Filter Controls" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card space-y-3">
+    <section aria-label="Search and Filter Controls" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card space-y-3 min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <!-- Search Input -->
         <div class="relative sm:col-span-2 lg:col-span-2">
@@ -451,7 +451,7 @@
     </section>
 
     <!-- 3. Maintenance Checklist Log: Mobile Cards (< md) + Desktop Table (>= md) -->
-    <section aria-label="Maintenance Checklist Log" class="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
+    <section aria-label="Maintenance Checklist Log" class="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden min-w-0">
       <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
         <div>
           <h2 id="log-section-heading" class="text-sm sm:text-base font-bold text-slate-900">Maintenance &amp; Service Checklist Log</h2>
@@ -1163,19 +1163,19 @@
       const kmBtn = document.getElementById('unit-km-btn');
       const miBtn = document.getElementById('unit-mi-btn');
       if (unit === 'km') {
-        kmBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
-        miBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        kmBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+        miBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
       } else {
-        miBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
-        kmBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        miBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+        kmBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
       }
 
       document.getElementById('view-all-btn').textContent = 'All Rides';
       document.getElementById('view-moto-btn').textContent = vehicles.moto.name;
       document.getElementById('view-car-btn').textContent = vehicles.car.name;
 
-      const activeBtnClass = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer truncate';
-      const inactiveBtnClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer truncate';
+      const activeBtnClass = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer truncate';
+      const inactiveBtnClass = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer truncate';
 
       document.getElementById('view-all-btn').className = view === 'all' ? activeBtnClass : inactiveBtnClass;
       document.getElementById('view-moto-btn').className = view === 'moto' ? activeBtnClass : inactiveBtnClass;
@@ -1275,7 +1275,6 @@
       const scopedLogs = getScopedLogs();
       const view = state.activeVehicleView;
 
-      // Card 1: Latest Odometer
       const odoLabelEl = document.getElementById('stat-odometer-label');
       const latestOdoEl = document.getElementById('stat-latest-odometer');
       const latestDateEl = document.getElementById('stat-latest-date');
@@ -1311,7 +1310,6 @@
           : `No ${getVehicleName(view).toLowerCase()} logs recorded yet`;
       }
 
-      // Card 2: Total & Avg Spend
       const totalSpent = scopedLogs.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
       const avgCost = scopedLogs.length > 0 ? totalSpent / scopedLogs.length : 0;
       document.getElementById('stat-total-spent').textContent = formatMoney(totalSpent);
@@ -1319,13 +1317,11 @@
         ? `Avg: ${formatMoney(avgCost)}`
         : 'Avg: ' + formatMoney(0);
 
-      // Card 3: Logs & Checklist Summary
       const completedItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.filter(s => s.done).length, 0);
       const totalItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.length, 0);
       document.getElementById('stat-log-count').textContent = String(scopedLogs.length);
       document.getElementById('stat-checklist-summary').textContent = `${completedItemsCount}/${totalItemsCount} items done`;
 
-      // Card 4: Next Oil Service Reminder
       const oilCard = document.getElementById('oil-reminder-card');
       const oilTitleEl = document.getElementById('stat-oil-card-title');
       const nextOilEl = document.getElementById('stat-next-oil-odometer');
@@ -1356,7 +1352,7 @@
         badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
         badgeEl.textContent = 'No data';
         remainingEl.textContent = `Every ${formatDistance(fallbackInterval)}`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition';
+        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
         return;
       }
 
@@ -1366,19 +1362,19 @@
         badgeEl.textContent = 'Due Now';
         remainingEl.className = 'text-[11px] font-semibold text-red-700';
         remainingEl.textContent = `${formatDistance(Math.abs(oilInfo.distanceRemaining))} over`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 shadow-card flex flex-col justify-between transition';
+        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 shadow-card flex flex-col justify-between transition min-w-0';
       } else if (oilInfo.distanceRemaining <= oilInfo.interval * 0.15) {
         badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
         badgeEl.textContent = 'Soon';
         remainingEl.className = 'text-[11px] font-semibold text-amber-800';
         remainingEl.textContent = `${formatDistance(oilInfo.distanceRemaining)} left`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 shadow-card flex flex-col justify-between transition';
+        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 shadow-card flex flex-col justify-between transition min-w-0';
       } else {
         badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
         badgeEl.textContent = 'On Track';
         remainingEl.className = 'text-[11px] font-medium text-slate-600';
         remainingEl.textContent = `${formatDistance(oilInfo.distanceRemaining)} left`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition';
+        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
       }
     }
 
@@ -1556,7 +1552,6 @@
           log.notes ? `<span class="text-slate-500">${escapeHTML(log.notes)}</span>` : ''
         ].filter(Boolean).join(' · ');
 
-        // Mobile Card Item
         const card = document.createElement('div');
         card.className = 'p-4 space-y-3 hover:bg-slate-50/70 transition';
         card.innerHTML = `
@@ -1573,7 +1568,7 @@
                 ${totalCount > 0 ? `<span class="text-[11px] font-semibold text-slate-500">${doneCount}/${totalCount} checked</span>` : ''}
               </div>
             </div>
-            <div class="text-right">
+            <div class="text-right shrink-0">
               <div class="font-extrabold text-slate-900 text-sm">${escapeHTML(formatMoney(log.price))}</div>
               <div class="mt-1.5 inline-flex items-center gap-1">
                 <button
@@ -1602,7 +1597,6 @@
         `;
         mobileList.appendChild(card);
 
-        // Desktop Table Row
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/90 transition align-top group';
         tr.innerHTML = `
@@ -1760,7 +1754,6 @@
       const container = document.getElementById('checklist-items-container');
       const presetItems = getChecklistItemsForVehicle(vehicleId);
 
-      // Ensure any already-checked items on an existing log are also shown
       const items = [...presetItems];
       state.draftCheckedServices.forEach(checkedName => {
         if (!items.some(existing => existing.toLowerCase() === checkedName.toLowerCase())) {
@@ -1942,7 +1935,6 @@
       showNotification(`Removed ${getVehicleName(target.vehicleId)} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
-    // Vehicle Settings Modal Handlers
     function openVehicleSettingsModal() {
       syncSettingsUI();
       document.getElementById('moto-name-input').value = state.settings.vehicles.moto.name;
@@ -1980,7 +1972,6 @@
       showNotification('Saved motorbike and car settings.', 'success');
     }
 
-    // Reset Modal Handlers
     function openResetModal() {
       document.getElementById('reset-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -2007,7 +1998,6 @@
       showNotification('All maintenance logs have been cleared.', 'info');
     }
 
-    // JSON Backup & Restore
     function exportToJSON() {
       try {
         const backupPayload = {
@@ -2111,7 +2101,6 @@
       }
     }
 
-    // CSV Export
     function exportToCSV() {
       const exportRows = getFilteredAndSortedLogs();
       if (exportRows.length === 0) {
@@ -2171,7 +2160,6 @@
       showNotification(`Exported ${rows.length} maintenance log(s) to CSV.`, 'success');
     }
 
-    // Notification Banner
     let notificationTimer = null;
 
     function showNotification(message, type = 'info') {

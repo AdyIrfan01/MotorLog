@@ -340,7 +340,7 @@
           </div>
         </div>
 
-        <!-- Action Buttons: Add, Export CSV, Load Sample / Reset -->
+        <!-- Action Buttons: Add, Export CSV, Export/Import JSON, Load Sample / Reset -->
         <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
           <button
             type="button"
@@ -366,6 +366,43 @@
             </svg>
             <span>Export CSV</span>
           </button>
+
+          <button
+            type="button"
+            id="export-json-btn"
+            onclick="exportToJSON()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            title="Download full backup as JSON"
+          >
+            <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export JSON</span>
+          </button>
+
+          <button
+            type="button"
+            id="import-json-btn"
+            onclick="triggerImportJSON()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/80 text-amber-950 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            title="Restore maintenance logs from a JSON backup file"
+          >
+            <svg class="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Import JSON</span>
+          </button>
+          <input
+            type="file"
+            id="import-json-input"
+            accept=".json,application/json"
+            onchange="handleImportJSONFile(event)"
+            class="hidden"
+          />
 
           <button
             type="button"
@@ -1629,6 +1666,100 @@
       saveLogsToStorage();
       renderAll();
       showNotification('All maintenance logs have been cleared.', 'info');
+    }
+
+    /**
+     * Export Full Backup to JSON
+     */
+    function exportToJSON() {
+      try {
+        const backupPayload = {
+          app: 'MotoLog',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          settings: state.settings,
+          customItems: state.customItems,
+          logs: state.logs
+        };
+
+        const jsonContent = JSON.stringify(backupPayload, null, 2);
+        const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        const todayStr = new Date().toISOString().split('T')[0];
+        link.setAttribute('href', url);
+        link.setAttribute('download', `motolog-backup-${todayStr}.json`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showNotification(`Exported ${state.logs.length} maintenance log(s) to JSON backup.`, 'success');
+      } catch (err) {
+        console.error('Export JSON error:', err);
+        showNotification('Could not export JSON backup.', 'error');
+      }
+    }
+
+    /**
+     * Trigger JSON File Picker & Import Backup into State + localStorage
+     */
+    function triggerImportJSON() {
+      const input = document.getElementById('import-json-input');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    async function handleImportJSONFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+
+        // Support full MotoLog backup objects ({ logs, settings, customItems }),
+        // { entries: [...] }, or a raw array of logs ([...])
+        const rawLogs = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed?.logs)
+            ? parsed.logs
+            : Array.isArray(parsed?.entries)
+              ? parsed.entries
+              : null;
+
+        if (!rawLogs) {
+          showNotification('Invalid JSON backup: no maintenance logs array found.', 'error');
+          return;
+        }
+
+        state.logs = normalizeLogs(rawLogs);
+
+        if (Array.isArray(parsed?.customItems)) {
+          state.customItems = parsed.customItems.map(item => String(item || '').trim()).filter(Boolean);
+          saveCustomItemsToStorage();
+        }
+
+        if (parsed?.settings && typeof parsed.settings === 'object') {
+          state.settings = {
+            unit: parsed.settings.unit === 'mi' ? 'mi' : 'km',
+            currency: ['RM', '$', '€', '£'].includes(parsed.settings.currency) ? parsed.settings.currency : state.settings.currency,
+            oilInterval: Number(parsed.settings.oilInterval) > 0 ? Math.round(Number(parsed.settings.oilInterval)) : state.settings.oilInterval
+          };
+          saveSettingsToStorage();
+          syncSettingsUI();
+        }
+
+        saveLogsToStorage();
+        clearFilters();
+        renderAll();
+        showNotification(`Imported ${state.logs.length} maintenance log(s) from JSON.`, 'success');
+      } catch (err) {
+        console.error('Import JSON error:', err);
+        showNotification('Could not import that file. Please select a valid MotoLog .json backup.', 'error');
+      }
     }
 
     /**

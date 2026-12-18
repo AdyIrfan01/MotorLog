@@ -66,109 +66,57 @@
   <!-- Top Garage Header Bar -->
   <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 w-full overflow-x-clip">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 space-y-2.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 min-w-0">
+      <div class="flex items-center justify-between gap-2 min-w-0">
         <!-- Brand Identity -->
-        <div class="flex items-center justify-between gap-2 min-w-0">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/25 shrink-0">
-              <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <h1 class="text-base sm:text-xl font-bold tracking-tight text-white truncate">MotoLog</h1>
-                <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">
-                  Bike &amp; Car
-                </span>
-              </div>
-              <p class="text-[11px] sm:text-xs text-slate-400 truncate">Maintenance checklist &amp; oil timers</p>
-            </div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/25 shrink-0">
+            <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
           </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base sm:text-xl font-bold tracking-tight text-white truncate">MotoLog</h1>
+              <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">
+                Bike &amp; Car
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">Maintenance checklist &amp; oil reminders</p>
+          </div>
+        </div>
 
-          <!-- Mobile Quick Add Button -->
+        <!-- Header Actions: Gear Settings Popup + Add Log -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openVehicleSettingsModal()"
+            class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
+            title="Settings (Unit, Currency, Oil Intervals & Timers)"
+            aria-label="Open Settings"
+          >
+            <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span class="hidden sm:inline ml-1.5">Settings</span>
+          </button>
+
           <button
             type="button"
             onclick="openEntryModal()"
-            class="lg:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-xs shadow-md shadow-orange-600/20 active:scale-[0.98] transition shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-orange-600/20 active:scale-[0.98] transition cursor-pointer"
           >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
               <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
             </svg>
             <span>Add Log</span>
           </button>
         </div>
-
-        <!-- Global Configuration Controls: Unit, Currency, Active Vehicle Oil Timer, Primary CTA -->
-        <div class="grid grid-cols-12 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 w-full lg:w-auto">
-          <!-- Distance Unit Toggle -->
-          <div class="col-span-3 sm:col-span-auto inline-flex items-center justify-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 min-w-0" role="group" aria-label="Distance Unit">
-            <button
-              type="button"
-              id="unit-km-btn"
-              onclick="setUnit('km')"
-              class="flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition"
-            >
-              KM
-            </button>
-            <button
-              type="button"
-              id="unit-mi-btn"
-              onclick="setUnit('mi')"
-              class="flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition"
-            >
-              MI
-            </button>
-          </div>
-
-          <!-- Currency Selector -->
-          <label class="col-span-4 sm:col-span-auto inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs min-w-0">
-            <span class="text-slate-400 font-medium hidden sm:inline">Currency</span>
-            <select
-              id="currency-select"
-              onchange="setCurrency(this.value)"
-              class="w-full sm:w-auto bg-transparent text-white font-semibold focus:outline-none cursor-pointer truncate"
-            >
-              <option value="RM" class="bg-slate-900 text-white">RM (MYR)</option>
-              <option value="$" class="bg-slate-900 text-white">$ (USD)</option>
-              <option value="€" class="bg-slate-900 text-white">€ (EUR)</option>
-              <option value="£" class="bg-slate-900 text-white">£ (GBP)</option>
-            </select>
-          </label>
-
-          <!-- Oil Timer Months Input (for selected vehicle, or Bike when in All mode) -->
-          <label class="col-span-5 sm:col-span-auto inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs min-w-0">
-            <span id="oil-timer-prefix" class="text-slate-400 font-medium truncate">Bike Timer</span>
-            <input
-              type="number"
-              id="oil-timer-input"
-              min="1"
-              max="36"
-              step="1"
-              onchange="setOilTimerMonths(this.value)"
-              class="w-11 sm:w-14 bg-slate-900/80 text-amber-300 font-semibold rounded-md px-1 py-0.5 border border-slate-700 focus:outline-none focus:border-amber-400 text-right shrink-0"
-              title="Oil change timer in months for the selected vehicle"
-            />
-            <span class="text-slate-400 font-semibold shrink-0">mo</span>
-          </label>
-
-          <!-- Desktop Primary CTA -->
-          <button
-            type="button"
-            onclick="openEntryModal()"
-            class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-orange-600/20 active:scale-[0.99] transition cursor-pointer shrink-0"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-              <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-            </svg>
-            <span>Add Service Log</span>
-          </button>
-        </div>
       </div>
 
       <!-- Vehicle Switcher Bar -->
-      <div class="pt-2 border-t border-slate-800/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
-        <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 gap-1 min-w-0" role="group" aria-label="Vehicle Filter">
+      <div class="pt-2 border-t border-slate-800/90 flex items-center justify-between gap-2 min-w-0">
+        <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 gap-1 w-full sm:w-auto min-w-0" role="group" aria-label="Vehicle Filter">
           <button
             type="button"
             id="view-all-btn"
@@ -194,18 +142,6 @@
             Car
           </button>
         </div>
-
-        <button
-          type="button"
-          onclick="openVehicleSettingsModal()"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer self-start sm:self-auto max-w-full truncate"
-        >
-          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span class="truncate">Edit Bike &amp; Car Names / Timers</span>
-        </button>
       </div>
     </div>
   </header>
@@ -233,23 +169,25 @@
 
     <!-- 1. Top Summary Cards -->
     <section aria-label="Maintenance Summary Metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-      <!-- Card 1: Latest Odometer -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between min-w-0">
+      <!-- Card 1: Oil Change Mileage Reminder (Target Odometer to Change) -->
+      <div id="oil-mileage-card" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p id="stat-odometer-label" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Latest Odometer</p>
-            <p id="stat-latest-odometer" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">0 km</p>
+            <p id="stat-oil-mileage-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Oil Change Due KM</p>
+            <p id="stat-next-oil-odometer" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">—</p>
           </div>
-          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m12 14 4-4"></path>
-              <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
             </svg>
           </div>
         </div>
-        <p id="stat-latest-date" class="text-[11px] sm:text-xs text-slate-500 mt-2.5 pt-2 border-t border-slate-100 truncate">
-          No service logs recorded yet
-        </p>
+        <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1">
+          <span id="stat-oil-mileage-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+            Awaiting log
+          </span>
+          <span id="stat-oil-mileage-remaining" class="text-[11px] text-slate-500 font-medium"></span>
+        </div>
       </div>
 
       <!-- Card 2: Total Spent -->
@@ -298,7 +236,7 @@
             <p id="stat-oil-card-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Oil Timer</p>
             <p id="stat-next-oil-date" class="text-base sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">—</p>
           </div>
-          <div id="oil-icon-badge" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <div id="oil-icon-badge" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
@@ -713,7 +651,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: VEHICLE NAMES & OIL TIMERS MODAL
+       MODAL 2: SETTINGS POPUP (UNIT, CURRENCY, NAMES, OIL INTERVALS & TIMERS)
        ===================================================================== -->
   <div
     id="vehicle-settings-modal"
@@ -727,14 +665,14 @@
       <div class="relative bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-modal overflow-hidden modal-panel z-10">
         <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
           <div>
-            <h2 id="vehicle-settings-title" class="text-base sm:text-lg font-bold">Motorbike &amp; Car Settings</h2>
-            <p class="text-xs text-slate-400">Customize labels, oil timers (months), and reference intervals</p>
+            <h2 id="vehicle-settings-title" class="text-base sm:text-lg font-bold">Settings</h2>
+            <p class="text-xs text-slate-400">Unit, currency, vehicle names, oil mileage intervals &amp; timers</p>
           </div>
           <button
             type="button"
             onclick="closeVehicleSettingsModal()"
             class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"
-            aria-label="Close vehicle settings"
+            aria-label="Close settings"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
@@ -742,15 +680,68 @@
           </button>
         </div>
 
-        <form onsubmit="handleVehicleSettingsSubmit(event)" class="p-5 space-y-4">
+        <form onsubmit="handleVehicleSettingsSubmit(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+          <!-- Global Unit & Currency -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Distance Unit</label>
+              <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Distance Unit">
+                <button
+                  type="button"
+                  id="modal-unit-km-btn"
+                  onclick="setSettingsDraftUnit('km')"
+                  class="py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+                >
+                  KM
+                </button>
+                <button
+                  type="button"
+                  id="modal-unit-mi-btn"
+                  onclick="setSettingsDraftUnit('mi')"
+                  class="py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+                >
+                  MI
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="modal-currency-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Currency</label>
+              <select
+                id="modal-currency-select"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 cursor-pointer"
+              >
+                <option value="RM">RM (MYR)</option>
+                <option value="$">$ (USD)</option>
+                <option value="€">€ (EUR)</option>
+                <option value="£">£ (GBP)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Motorbike Settings -->
           <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-3">
             <div class="text-xs font-extrabold uppercase tracking-wider text-amber-950">Motorbike</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-1">
+              <div>
                 <label for="moto-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
                 <input
                   type="text"
                   id="moto-name-input"
+                  required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
+                />
+              </div>
+              <div>
+                <label for="moto-interval-input" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Oil Interval (<span class="settings-unit-text">km</span>)
+                </label>
+                <input
+                  type="number"
+                  id="moto-interval-input"
+                  min="500"
+                  max="100000"
+                  step="100"
                   required
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                 />
@@ -767,31 +758,32 @@
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                 />
               </div>
-              <div>
-                <label for="moto-interval-input" class="block text-xs font-semibold text-slate-700 mb-1">
-                  Note Interval (<span class="settings-unit-text">km</span>)
-                </label>
-                <input
-                  type="number"
-                  id="moto-interval-input"
-                  min="500"
-                  max="100000"
-                  step="100"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
             </div>
           </div>
 
+          <!-- Car Settings -->
           <div class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200 space-y-3">
             <div class="text-xs font-extrabold uppercase tracking-wider text-sky-950">Car</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-1">
+              <div>
                 <label for="car-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
                 <input
                   type="text"
                   id="car-name-input"
+                  required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
+                />
+              </div>
+              <div>
+                <label for="car-interval-input" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Oil Interval (<span class="settings-unit-text">km</span>)
+                </label>
+                <input
+                  type="number"
+                  id="car-interval-input"
+                  min="500"
+                  max="100000"
+                  step="100"
                   required
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                 />
@@ -804,20 +796,6 @@
                   min="1"
                   max="36"
                   step="1"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
-              <div>
-                <label for="car-interval-input" class="block text-xs font-semibold text-slate-700 mb-1">
-                  Note Interval (<span class="settings-unit-text">km</span>)
-                </label>
-                <input
-                  type="number"
-                  id="car-interval-input"
-                  min="500"
-                  max="100000"
-                  step="100"
                   required
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                 />
@@ -837,7 +815,7 @@
               type="submit"
               class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer"
             >
-              Save Vehicle Settings
+              Save Settings
             </button>
           </div>
         </form>
@@ -939,6 +917,7 @@
       logs: [],
       customItems: [],
       activeVehicleView: 'all', // 'all' | 'moto' | 'car'
+      draftSettingsUnit: 'km',
       settings: {
         unit: 'km',
         currency: 'RM',
@@ -1171,49 +1150,9 @@
       renderAll();
     }
 
-    function setUnit(unit) {
-      if (unit !== 'km' && unit !== 'mi') return;
-      state.settings.unit = unit;
-      saveSettingsToStorage();
-      syncSettingsUI();
-      renderAll();
-    }
-
-    function setCurrency(currency) {
-      if (!['RM', '$', '€', '£'].includes(currency)) return;
-      state.settings.currency = currency;
-      saveSettingsToStorage();
-      syncSettingsUI();
-      renderAll();
-    }
-
-    function setOilTimerMonths(val) {
-      const num = Number(val);
-      const targetVehicle = state.activeVehicleView === 'car' ? 'car' : 'moto';
-      if (!Number.isFinite(num) || num < 1 || num > 36) {
-        showNotification('Please enter an oil timer between 1 and 36 months.', 'error');
-        document.getElementById('oil-timer-input').value = getVehicleOilTimerMonths(targetVehicle);
-        return;
-      }
-      state.settings.vehicles[targetVehicle].oilTimerMonths = Math.round(num);
-      saveSettingsToStorage();
-      syncSettingsUI();
-      renderSummaryCards();
-    }
-
     function syncSettingsUI() {
-      const { unit, currency, vehicles } = state.settings;
+      const { unit, vehicles } = state.settings;
       const view = state.activeVehicleView;
-
-      const kmBtn = document.getElementById('unit-km-btn');
-      const miBtn = document.getElementById('unit-mi-btn');
-      if (unit === 'km') {
-        kmBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
-        miBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
-      } else {
-        miBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
-        kmBtn.className = 'flex-1 sm:flex-initial px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
-      }
 
       document.getElementById('view-all-btn').textContent = 'All Rides';
       document.getElementById('view-moto-btn').textContent = vehicles.moto.name;
@@ -1226,15 +1165,10 @@
       document.getElementById('view-moto-btn').className = view === 'moto' ? activeBtnClass : inactiveBtnClass;
       document.getElementById('view-car-btn').className = view === 'car' ? activeBtnClass : inactiveBtnClass;
 
-      const timerVehicle = view === 'car' ? 'car' : 'moto';
-      document.getElementById('oil-timer-prefix').textContent = `${getVehicleName(timerVehicle)} Timer`;
-      document.getElementById('oil-timer-input').value = getVehicleOilTimerMonths(timerVehicle);
-
-      document.getElementById('currency-select').value = currency;
       document.getElementById('form-unit-label').textContent = unit;
-      document.getElementById('form-currency-label').textContent = currency;
+      document.getElementById('form-currency-label').textContent = state.settings.currency;
       document.querySelectorAll('.settings-unit-text').forEach(el => {
-        el.textContent = unit;
+        el.textContent = state.draftSettingsUnit || unit;
       });
     }
 
@@ -1262,7 +1196,6 @@
 
     function addMonthsToDate(dateObj, months) {
       const d = new Date(dateObj.getFullYear(), dateObj.getMonth() + months, dateObj.getDate());
-      // Handle month-end clamping (e.g. Jan 31 + 1 month -> Feb 28/29)
       if (d.getMonth() !== ((dateObj.getMonth() + months) % 12 + 12) % 12) {
         d.setDate(0);
       }
@@ -1308,10 +1241,38 @@
       const vLogs = allLogs.filter(l => l.vehicleId === vehicleId);
       if (vLogs.length === 0) return null;
       return [...vLogs].sort((a, b) => {
-        const cmpDate = b.date.localeCompare(a.date);
-        if (cmpDate !== 0) return cmpDate;
-        return b.mileage - a.mileage;
+        const cmpMileage = b.mileage - a.mileage;
+        if (cmpMileage !== 0) return cmpMileage;
+        return b.date.localeCompare(a.date);
       })[0];
+    }
+
+    function computeOilMileageForVehicle(vehicleId, allLogs) {
+      const vLogs = allLogs.filter(l => l.vehicleId === vehicleId);
+      const interval = getVehicleOilInterval(vehicleId);
+      if (vLogs.length === 0) return { hasData: false, vehicleId, interval };
+
+      const latestVLog = getLatestLogForVehicle(vehicleId, allLogs);
+      const oilLogs = vLogs
+        .filter(log => log.services.some(s => s.name.toLowerCase().includes('engine oil') && s.done))
+        .sort((a, b) => {
+          const cmpMileage = b.mileage - a.mileage;
+          if (cmpMileage !== 0) return cmpMileage;
+          return b.date.localeCompare(a.date);
+        });
+
+      const baseMileage = oilLogs.length > 0 ? oilLogs[0].mileage : latestVLog.mileage;
+      const dueMileage = baseMileage + interval;
+      const remaining = dueMileage - latestVLog.mileage;
+
+      return {
+        hasData: true,
+        vehicleId,
+        interval,
+        latestMileage: latestVLog.mileage,
+        dueMileage,
+        remaining
+      };
     }
 
     function computeOilTimerForVehicle(vehicleId, allLogs) {
@@ -1329,9 +1290,7 @@
       }
 
       const lastOilDate = parseISODateToLocal(oilLogs[0].date);
-      if (!lastOilDate) {
-        return { hasData: false, vehicleId, months };
-      }
+      if (!lastOilDate) return { hasData: false, vehicleId, months };
 
       const dueDate = addMonthsToDate(lastOilDate, months);
       const now = new Date();
@@ -1353,33 +1312,58 @@
       const scopedLogs = getScopedLogs();
       const view = state.activeVehicleView;
 
-      // Card 1: Exact Latest Odometer(s)
-      const odoLabelEl = document.getElementById('stat-odometer-label');
-      const latestOdoEl = document.getElementById('stat-latest-odometer');
-      const latestDateEl = document.getElementById('stat-latest-date');
+      // Card 1: Oil Change Mileage Reminder (Target Odometer to Change)
+      const oilMileageCard = document.getElementById('oil-mileage-card');
+      const oilMileageTitle = document.getElementById('stat-oil-mileage-title');
+      const nextOilOdoEl = document.getElementById('stat-next-oil-odometer');
+      const oilMileageBadge = document.getElementById('stat-oil-mileage-badge');
+      const oilMileageRemaining = document.getElementById('stat-oil-mileage-remaining');
 
+      let mileageInfo = null;
       if (view === 'all') {
-        const motoLatest = getLatestLogForVehicle('moto', state.logs);
-        const carLatest = getLatestLogForVehicle('car', state.logs);
-
-        odoLabelEl.textContent = 'Latest Odometers';
-        if (!motoLatest && !carLatest) {
-          latestOdoEl.textContent = '0 km';
-          latestDateEl.textContent = 'No logs yet';
+        const motoM = computeOilMileageForVehicle('moto', state.logs);
+        const carM = computeOilMileageForVehicle('car', state.logs);
+        const candidates = [motoM, carM].filter(m => m.hasData);
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => a.remaining - b.remaining);
+          mileageInfo = candidates[0];
+          oilMileageTitle.textContent = `Oil Due KM (${getVehicleName(mileageInfo.vehicleId)})`;
         } else {
-          const motoText = motoLatest ? `${getVehicleName('moto')}: ${formatDistance(motoLatest.mileage)}` : `${getVehicleName('moto')}: —`;
-          const carText = carLatest ? `${getVehicleName('car')}: ${formatDistance(carLatest.mileage)}` : `${getVehicleName('car')}: —`;
-          latestOdoEl.textContent = carLatest ? formatDistance(carLatest.mileage) : formatDistance(motoLatest.mileage);
-          latestOdoEl.title = `${carText} | ${motoText}`;
-          latestDateEl.textContent = `${carText} · ${motoText}`;
+          oilMileageTitle.textContent = 'Oil Change Due KM';
         }
       } else {
-        odoLabelEl.textContent = `${getVehicleName(view)} Odometer`;
-        const latestLog = getLatestLogForVehicle(view, state.logs);
-        latestOdoEl.textContent = formatDistance(latestLog ? latestLog.mileage : 0);
-        latestDateEl.textContent = latestLog
-          ? `Logged ${formatDisplayDate(latestLog.date)}${latestLog.shop ? ' · ' + latestLog.shop : ''}`
-          : `No ${getVehicleName(view).toLowerCase()} logs recorded yet`;
+        oilMileageTitle.textContent = `Oil Due KM (${getVehicleName(view)})`;
+        const m = computeOilMileageForVehicle(view, state.logs);
+        if (m.hasData) mileageInfo = m;
+      }
+
+      if (!mileageInfo) {
+        nextOilOdoEl.textContent = '—';
+        oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
+        oilMileageBadge.textContent = 'No data';
+        oilMileageRemaining.textContent = '';
+        oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
+      } else {
+        nextOilOdoEl.textContent = formatDistance(mileageInfo.dueMileage);
+        if (mileageInfo.remaining <= 0) {
+          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800 border border-red-200';
+          oilMileageBadge.textContent = 'Due Now';
+          oilMileageRemaining.className = 'text-[11px] font-semibold text-red-700';
+          oilMileageRemaining.textContent = `${formatDistance(Math.abs(mileageInfo.remaining))} over`;
+          oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 shadow-card flex flex-col justify-between transition min-w-0';
+        } else if (mileageInfo.remaining <= mileageInfo.interval * 0.15) {
+          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+          oilMileageBadge.textContent = 'Soon';
+          oilMileageRemaining.className = 'text-[11px] font-semibold text-amber-800';
+          oilMileageRemaining.textContent = `${formatDistance(mileageInfo.remaining)} left`;
+          oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 shadow-card flex flex-col justify-between transition min-w-0';
+        } else {
+          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
+          oilMileageBadge.textContent = 'On Track';
+          oilMileageRemaining.className = 'text-[11px] font-medium text-slate-600';
+          oilMileageRemaining.textContent = `${formatDistance(mileageInfo.remaining)} left`;
+          oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
+        }
       }
 
       // Card 2: Total & Avg Spend
@@ -1605,7 +1589,7 @@
           const targetLabel = state.activeVehicleView === 'all' ? 'any vehicle' : getVehicleName(state.activeVehicleView);
           document.getElementById('empty-state-title').textContent = `No logs for ${targetLabel} yet`;
           document.getElementById('empty-state-desc').textContent =
-            'Tap "+ Add Service Entry" to record a maintenance log with date, mileage, price, and checklist.';
+            'Tap "+ Add Log" to record a maintenance log with date, mileage, price, and checklist.';
         } else {
           document.getElementById('empty-state-title').textContent = 'No matching entries found';
           document.getElementById('empty-state-desc').textContent =
@@ -2007,14 +1991,40 @@
       showNotification(`Removed ${getVehicleName(target.vehicleId)} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
+    // Settings Popup Modal Handlers
+    function setSettingsDraftUnit(unit) {
+      if (unit !== 'km' && unit !== 'mi') return;
+      state.draftSettingsUnit = unit;
+      syncSettingsDraftUnitButtons();
+    }
+
+    function syncSettingsDraftUnitButtons() {
+      const kmBtn = document.getElementById('modal-unit-km-btn');
+      const miBtn = document.getElementById('modal-unit-mi-btn');
+      if (state.draftSettingsUnit === 'km') {
+        kmBtn.className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+        miBtn.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      } else {
+        miBtn.className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+        kmBtn.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      }
+      document.querySelectorAll('.settings-unit-text').forEach(el => {
+        el.textContent = state.draftSettingsUnit;
+      });
+    }
+
     function openVehicleSettingsModal() {
-      syncSettingsUI();
+      state.draftSettingsUnit = state.settings.unit;
+      syncSettingsDraftUnitButtons();
+      document.getElementById('modal-currency-select').value = state.settings.currency;
+
       document.getElementById('moto-name-input').value = state.settings.vehicles.moto.name;
-      document.getElementById('moto-timer-input').value = getVehicleOilTimerMonths('moto');
       document.getElementById('moto-interval-input').value = state.settings.vehicles.moto.oilInterval;
+      document.getElementById('moto-timer-input').value = getVehicleOilTimerMonths('moto');
+
       document.getElementById('car-name-input').value = state.settings.vehicles.car.name;
-      document.getElementById('car-timer-input').value = getVehicleOilTimerMonths('car');
       document.getElementById('car-interval-input').value = state.settings.vehicles.car.oilInterval;
+      document.getElementById('car-timer-input').value = getVehicleOilTimerMonths('car');
 
       document.getElementById('vehicle-settings-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -2027,6 +2037,7 @@
 
     function handleVehicleSettingsSubmit(event) {
       event.preventDefault();
+      const currency = document.getElementById('modal-currency-select').value;
       const motoName = (document.getElementById('moto-name-input').value || '').trim() || 'Motorbike';
       const carName = (document.getElementById('car-name-input').value || '').trim() || 'Car';
       const motoTimer = Number(document.getElementById('moto-timer-input').value);
@@ -2039,10 +2050,12 @@
         return;
       }
       if (!Number.isFinite(motoInterval) || motoInterval < 100 || !Number.isFinite(carInterval) || carInterval < 100) {
-        showNotification('Note intervals must be at least 100.', 'error');
+        showNotification('Oil intervals must be at least 100.', 'error');
         return;
       }
 
+      state.settings.unit = state.draftSettingsUnit;
+      state.settings.currency = ['RM', '$', '€', '£'].includes(currency) ? currency : 'RM';
       state.settings.vehicles.moto = {
         name: motoName,
         oilInterval: Math.round(motoInterval),
@@ -2053,11 +2066,12 @@
         oilInterval: Math.round(carInterval),
         oilTimerMonths: Math.round(carTimer)
       };
+
       saveSettingsToStorage();
       syncSettingsUI();
       closeVehicleSettingsModal();
       renderAll();
-      showNotification('Saved motorbike and car settings.', 'success');
+      showNotification('Saved settings.', 'success');
     }
 
     function openResetModal() {

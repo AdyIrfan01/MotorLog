@@ -78,7 +78,7 @@
             <div class="flex items-center gap-1.5">
               <h1 class="text-base sm:text-xl font-bold tracking-tight text-white truncate">MotoLog</h1>
               <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">
-                Bike &amp; Car
+                Garage
               </span>
             </div>
             <p class="text-[11px] sm:text-xs text-slate-400 truncate">Maintenance checklist &amp; oil reminders</p>
@@ -91,7 +91,7 @@
             type="button"
             onclick="openVehicleSettingsModal()"
             class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
-            title="Settings (Unit, Currency, Oil Intervals & Timers)"
+            title="Settings (Vehicles, Unit, Currency, Oil Intervals & Timers)"
             aria-label="Open Settings"
           >
             <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -114,34 +114,17 @@
         </div>
       </div>
 
-      <!-- Vehicle Switcher Bar -->
-      <div class="pt-2 border-t border-slate-800/90 flex items-center justify-between gap-2 min-w-0">
-        <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-800/90 p-1 border border-slate-700/80 gap-1 w-full sm:w-auto min-w-0" role="group" aria-label="Vehicle Filter">
-          <button
-            type="button"
-            id="view-all-btn"
-            onclick="setActiveVehicleView('all')"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
-          >
-            All Rides
-          </button>
-          <button
-            type="button"
-            id="view-moto-btn"
-            onclick="setActiveVehicleView('moto')"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
-          >
-            Motorbike
-          </button>
-          <button
-            type="button"
-            id="view-car-btn"
-            onclick="setActiveVehicleView('car')"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer truncate"
-          >
-            Car
-          </button>
+      <!-- Vehicle Selector Dropdown Bar (Single active vehicle) -->
+      <div class="pt-2 border-t border-slate-800/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2 w-full sm:w-auto min-w-0">
+          <label for="active-vehicle-select" class="text-xs font-semibold text-slate-400 shrink-0">Vehicle</label>
+          <select
+            id="active-vehicle-select"
+            onchange="setActiveVehicle(this.value)"
+            class="flex-1 sm:min-w-[230px] px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-400 cursor-pointer"
+          ></select>
         </div>
+        <div id="active-vehicle-meta" class="text-[11px] sm:text-xs text-slate-400 truncate"></div>
       </div>
     </div>
   </header>
@@ -169,7 +152,7 @@
 
     <!-- 1. Top Summary Cards -->
     <section aria-label="Maintenance Summary Metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-      <!-- Card 1: Oil Change Mileage Reminder (Target Odometer to Change) -->
+      <!-- Card 1: Oil Change Mileage Reminder -->
       <div id="oil-mileage-card" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
@@ -265,7 +248,7 @@
             type="text"
             id="search-input"
             oninput="renderTable()"
-            placeholder="Search notes, shop, date, mileage, or vehicle..."
+            placeholder="Search notes, shop, date, or mileage..."
             class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition"
           />
         </div>
@@ -410,7 +393,6 @@
           <thead>
             <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
               <th class="py-3.5 px-4 font-semibold w-[145px]">Date</th>
-              <th class="py-3.5 px-4 font-semibold w-[140px]">Vehicle</th>
               <th class="py-3.5 px-4 font-semibold w-[145px]">Mileage</th>
               <th class="py-3.5 px-4 font-semibold">Services Done (Checklist)</th>
               <th class="py-3.5 px-4 font-semibold w-[135px] text-right">Price</th>
@@ -431,7 +413,7 @@
         </div>
         <h3 id="empty-state-title" class="text-base font-bold text-slate-900">No maintenance logs found</h3>
         <p id="empty-state-desc" class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1">
-          Add a service entry for your motorbike or car with date, mileage, price, and checklist items.
+          Tap "+ Add Log" to record a maintenance log with date, mileage, price, and checklist.
         </p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
           <button
@@ -446,7 +428,7 @@
             onclick="loadSampleData(true)"
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 transition cursor-pointer"
           >
-            Load Sample Moto &amp; Car Logs
+            Load Sample Garage Logs
           </button>
         </div>
       </div>
@@ -456,7 +438,7 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white py-3.5 mt-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-500 text-center sm:text-left">
-      <span>MotoLog Dual-Vehicle Maintenance Ledger</span>
+      <span>MotoLog Multi-Vehicle Maintenance Ledger</span>
       <span>Stored locally in your browser.</span>
     </div>
   </footer>
@@ -478,7 +460,7 @@
         <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 id="entry-modal-title" class="text-base sm:text-lg font-bold">Add Maintenance Entry</h2>
-            <p class="text-[11px] sm:text-xs text-slate-400">Choose motorbike or car, odometer, cost, and checklist</p>
+            <p class="text-[11px] sm:text-xs text-slate-400">Choose vehicle, odometer, cost, and checklist</p>
           </div>
           <button
             type="button"
@@ -651,7 +633,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: SETTINGS POPUP (UNIT, CURRENCY, NAMES, OIL INTERVALS & TIMERS)
+       MODAL 2: SETTINGS POPUP (MULTIPLE VEHICLES, UNIT, CURRENCY, TIMERS)
        ===================================================================== -->
   <div
     id="vehicle-settings-modal"
@@ -662,11 +644,11 @@
   >
     <div class="min-h-screen px-4 py-6 flex items-center justify-center">
       <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeVehicleSettingsModal()"></div>
-      <div class="relative bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-modal overflow-hidden modal-panel z-10">
+      <div class="relative bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-modal overflow-hidden modal-panel z-10">
         <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
           <div>
-            <h2 id="vehicle-settings-title" class="text-base sm:text-lg font-bold">Settings</h2>
-            <p class="text-xs text-slate-400">Unit, currency, vehicle names, oil mileage intervals &amp; timers</p>
+            <h2 id="vehicle-settings-title" class="text-base sm:text-lg font-bold">Settings &amp; Vehicles</h2>
+            <p class="text-xs text-slate-400">Manage multiple cars/motorbikes, unit, currency, oil intervals &amp; timers</p>
           </div>
           <button
             type="button"
@@ -681,6 +663,8 @@
         </div>
 
         <form onsubmit="handleVehicleSettingsSubmit(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+          <div id="settings-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 font-medium"></div>
+
           <!-- Global Unit & Currency -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -719,88 +703,31 @@
             </div>
           </div>
 
-          <!-- Motorbike Settings -->
-          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-3">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-950">Motorbike</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="moto-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
-                <input
-                  type="text"
-                  id="moto-name-input"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
-              <div>
-                <label for="moto-interval-input" class="block text-xs font-semibold text-slate-700 mb-1">
-                  Oil Interval (<span class="settings-unit-text">km</span>)
-                </label>
-                <input
-                  type="number"
-                  id="moto-interval-input"
-                  min="500"
-                  max="100000"
-                  step="100"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
-              <div>
-                <label for="moto-timer-input" class="block text-xs font-semibold text-slate-700 mb-1">Oil Timer (Months)</label>
-                <input
-                  type="number"
-                  id="moto-timer-input"
-                  min="1"
-                  max="36"
-                  step="1"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
+          <!-- Dynamic Vehicles List -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                Your Vehicles (Cars &amp; Motorbikes)
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="addDraftVehicle('moto')"
+                  class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition cursor-pointer"
+                >
+                  + Motorbike
+                </button>
+                <button
+                  type="button"
+                  onclick="addDraftVehicle('car')"
+                  class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-950 text-xs font-bold transition cursor-pointer"
+                >
+                  + Car
+                </button>
               </div>
             </div>
-          </div>
 
-          <!-- Car Settings -->
-          <div class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200 space-y-3">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-950">Car</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="car-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
-                <input
-                  type="text"
-                  id="car-name-input"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
-              <div>
-                <label for="car-interval-input" class="block text-xs font-semibold text-slate-700 mb-1">
-                  Oil Interval (<span class="settings-unit-text">km</span>)
-                </label>
-                <input
-                  type="number"
-                  id="car-interval-input"
-                  min="500"
-                  max="100000"
-                  step="100"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
-              <div>
-                <label for="car-timer-input" class="block text-xs font-semibold text-slate-700 mb-1">Oil Timer (Months)</label>
-                <input
-                  type="number"
-                  id="car-timer-input"
-                  min="1"
-                  max="36"
-                  step="1"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
-                />
-              </div>
-            </div>
+            <div id="draft-vehicles-container" class="space-y-2.5"></div>
           </div>
 
           <div class="pt-2 border-t border-slate-200 flex items-center justify-end gap-2">
@@ -838,7 +765,7 @@
       <div class="relative bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-modal p-5 sm:p-6 modal-panel z-10">
         <h2 id="reset-modal-title" class="text-lg font-bold text-slate-900">Manage Maintenance Data</h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-1">
-          Load sample motorbike &amp; car entries or clear all stored logs from your browser.
+          Load sample vehicle logs or clear all stored logs from your browser.
         </p>
 
         <div class="mt-4 space-y-2.5">
@@ -847,7 +774,7 @@
             onclick="loadSampleData(true); closeResetModal();"
             class="w-full text-left p-3.5 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/70 transition cursor-pointer"
           >
-            <div class="font-bold text-sm text-amber-950">Restore Sample Bike &amp; Car Logs</div>
+            <div class="font-bold text-sm text-amber-950">Restore Sample Garage Logs</div>
             <div class="text-xs text-amber-800 mt-0.5">Replaces current entries with sample motorbike and car logs.</div>
           </button>
 
@@ -881,7 +808,8 @@
     const STORAGE_KEYS = {
       LOGS: 'motolog_maintenance_logs_v2',
       LEGACY_LOGS: 'motolog_maintenance_logs_v1',
-      SETTINGS: 'motolog_settings_v3',
+      SETTINGS: 'motolog_settings_v4',
+      LEGACY_SETTINGS_V3: 'motolog_settings_v3',
       LEGACY_SETTINGS_V2: 'motolog_settings_v2',
       LEGACY_SETTINGS_V1: 'motolog_settings_v1',
       CUSTOM_ITEMS: 'motolog_custom_checklist_items_v1'
@@ -916,19 +844,27 @@
     let state = {
       logs: [],
       customItems: [],
-      activeVehicleView: 'all', // 'all' | 'moto' | 'car'
+      activeVehicleId: 'moto',
       draftSettingsUnit: 'km',
+      draftVehicles: [],
       settings: {
         unit: 'km',
         currency: 'RM',
-        vehicles: {
-          moto: { name: 'Motorbike', oilInterval: 3000, oilTimerMonths: 3 },
-          car: { name: 'Car', oilInterval: 10000, oilTimerMonths: 6 }
-        }
+        vehicles: [
+          { id: 'moto', type: 'moto', name: 'Motorbike', oilInterval: 3000, oilTimerMonths: 3 },
+          { id: 'car', type: 'car', name: 'Car', oilInterval: 10000, oilTimerMonths: 6 }
+        ]
       },
       editingId: null,
       draftCheckedServices: new Set()
     };
+
+    function getDefaultVehicles() {
+      return [
+        { id: 'moto', type: 'moto', name: 'Motorbike', oilInterval: 3000, oilTimerMonths: 3 },
+        { id: 'car', type: 'car', name: 'Car', oilInterval: 10000, oilTimerMonths: 6 }
+      ];
+    }
 
     function getSampleLogs() {
       return [
@@ -999,6 +935,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       try {
         loadFromStorage();
+        syncVehicleDropdown();
         syncSettingsUI();
         populateServiceFilterDropdown();
         renderAll();
@@ -1008,45 +945,70 @@
       }
     });
 
+    function normalizeVehiclesList(rawVehicles, fallbackLegacyInterval = 3000) {
+      if (Array.isArray(rawVehicles) && rawVehicles.length > 0) {
+        return rawVehicles.map((v, idx) => {
+          const type = v?.type === 'car' ? 'car' : 'moto';
+          return {
+            id: String(v?.id || `veh-${idx + 1}`).trim() || `veh-${idx + 1}`,
+            type,
+            name: String(v?.name || (type === 'car' ? 'Car' : 'Motorbike')).trim() || (type === 'car' ? 'Car' : 'Motorbike'),
+            oilInterval: Number(v?.oilInterval) > 0 ? Math.round(Number(v.oilInterval)) : (type === 'car' ? 10000 : 3000),
+            oilTimerMonths: Number(v?.oilTimerMonths) > 0 ? Math.round(Number(v.oilTimerMonths)) : (type === 'car' ? 6 : 3)
+          };
+        });
+      }
+
+      // Migrate object-shaped v2/v3 vehicles { moto: {...}, car: {...} }
+      if (rawVehicles && typeof rawVehicles === 'object') {
+        const list = [];
+        if (rawVehicles.moto) {
+          list.push({
+            id: 'moto',
+            type: 'moto',
+            name: String(rawVehicles.moto.name || 'Motorbike').trim() || 'Motorbike',
+            oilInterval: Number(rawVehicles.moto.oilInterval) > 0 ? Math.round(Number(rawVehicles.moto.oilInterval)) : fallbackLegacyInterval,
+            oilTimerMonths: Number(rawVehicles.moto.oilTimerMonths) > 0 ? Math.round(Number(rawVehicles.moto.oilTimerMonths)) : 3
+          });
+        }
+        if (rawVehicles.car) {
+          list.push({
+            id: 'car',
+            type: 'car',
+            name: String(rawVehicles.car.name || 'Car').trim() || 'Car',
+            oilInterval: Number(rawVehicles.car.oilInterval) > 0 ? Math.round(Number(rawVehicles.car.oilInterval)) : 10000,
+            oilTimerMonths: Number(rawVehicles.car.oilTimerMonths) > 0 ? Math.round(Number(rawVehicles.car.oilTimerMonths)) : 6
+          });
+        }
+        if (list.length > 0) return list;
+      }
+
+      return getDefaultVehicles();
+    }
+
     function loadFromStorage() {
       const savedSettingsRaw =
         localStorage.getItem(STORAGE_KEYS.SETTINGS) ||
+        localStorage.getItem(STORAGE_KEYS.LEGACY_SETTINGS_V3) ||
         localStorage.getItem(STORAGE_KEYS.LEGACY_SETTINGS_V2) ||
         localStorage.getItem(STORAGE_KEYS.LEGACY_SETTINGS_V1);
 
       if (savedSettingsRaw) {
         const parsed = JSON.parse(savedSettingsRaw);
         const legacyInterval = Number(parsed.oilInterval) > 0 ? Math.round(Number(parsed.oilInterval)) : 3000;
-        const motoInterval = Number(parsed?.vehicles?.moto?.oilInterval) > 0
-          ? Math.round(Number(parsed.vehicles.moto.oilInterval))
-          : legacyInterval;
-        const carInterval = Number(parsed?.vehicles?.car?.oilInterval) > 0
-          ? Math.round(Number(parsed.vehicles.car.oilInterval))
-          : 10000;
-
-        const motoMonths = Number(parsed?.vehicles?.moto?.oilTimerMonths) > 0
-          ? Math.round(Number(parsed.vehicles.moto.oilTimerMonths))
-          : 3;
-        const carMonths = Number(parsed?.vehicles?.car?.oilTimerMonths) > 0
-          ? Math.round(Number(parsed.vehicles.car.oilTimerMonths))
-          : 6;
+        const vehicles = normalizeVehiclesList(parsed.vehicles, legacyInterval);
 
         state.settings = {
           unit: parsed.unit === 'mi' ? 'mi' : 'km',
           currency: ['RM', '$', '€', '£'].includes(parsed.currency) ? parsed.currency : 'RM',
-          vehicles: {
-            moto: {
-              name: String(parsed?.vehicles?.moto?.name || 'Motorbike').trim() || 'Motorbike',
-              oilInterval: motoInterval,
-              oilTimerMonths: motoMonths
-            },
-            car: {
-              name: String(parsed?.vehicles?.car?.name || 'Car').trim() || 'Car',
-              oilInterval: carInterval,
-              oilTimerMonths: carMonths
-            }
-          }
+          vehicles
         };
+
+        const savedActive = parsed.activeVehicleId;
+        state.activeVehicleId = vehicles.some(v => v.id === savedActive) ? savedActive : vehicles[0].id;
+      } else {
+        state.settings.vehicles = getDefaultVehicles();
+        state.activeVehicleId = state.settings.vehicles[0].id;
       }
 
       const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_ITEMS);
@@ -1057,19 +1019,27 @@
         }
       }
 
+      const validIds = new Set(state.settings.vehicles.map(v => v.id));
       const savedLogsRaw = localStorage.getItem(STORAGE_KEYS.LOGS) ?? localStorage.getItem(STORAGE_KEYS.LEGACY_LOGS);
       if (savedLogsRaw !== null) {
         const parsedLogs = JSON.parse(savedLogsRaw);
-        state.logs = Array.isArray(parsedLogs) ? normalizeLogs(parsedLogs) : [];
+        state.logs = Array.isArray(parsedLogs) ? normalizeLogs(parsedLogs, validIds) : [];
       } else {
         state.logs = getSampleLogs();
         saveLogsToStorage();
       }
     }
 
-    function normalizeLogs(rawLogs) {
+    function normalizeLogs(rawLogs, validVehicleIds = null) {
+      const fallbackId = state.settings.vehicles[0]?.id || 'moto';
       return rawLogs.map((log, idx) => {
-        const vehicleId = log.vehicleId === 'car' ? 'car' : 'moto';
+        let vehicleId = String(log?.vehicleId || '').trim();
+        if (validVehicleIds && !validVehicleIds.has(vehicleId)) {
+          vehicleId = vehicleId === 'car' && validVehicleIds.has('car') ? 'car' : fallbackId;
+        } else if (!vehicleId) {
+          vehicleId = fallbackId;
+        }
+
         return {
           id: log.id || `log-${Date.now()}-${idx}`,
           vehicleId,
@@ -1095,33 +1065,29 @@
     }
 
     function saveSettingsToStorage() {
-      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+      const payload = {
+        unit: state.settings.unit,
+        currency: state.settings.currency,
+        activeVehicleId: state.activeVehicleId,
+        vehicles: state.settings.vehicles
+      };
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(payload));
     }
 
     function saveCustomItemsToStorage() {
       localStorage.setItem(STORAGE_KEYS.CUSTOM_ITEMS, JSON.stringify(state.customItems));
     }
 
-    function getVehicleName(vehicleId) {
-      return vehicleId === 'car'
-        ? state.settings.vehicles.car.name
-        : state.settings.vehicles.moto.name;
+    function getVehicleById(vehicleId) {
+      return state.settings.vehicles.find(v => v.id === vehicleId) || state.settings.vehicles[0];
     }
 
-    function getVehicleOilInterval(vehicleId) {
-      return vehicleId === 'car'
-        ? state.settings.vehicles.car.oilInterval
-        : state.settings.vehicles.moto.oilInterval;
+    function getActiveVehicle() {
+      return getVehicleById(state.activeVehicleId);
     }
 
-    function getVehicleOilTimerMonths(vehicleId) {
-      return vehicleId === 'car'
-        ? (state.settings.vehicles.car.oilTimerMonths || 6)
-        : (state.settings.vehicles.moto.oilTimerMonths || 3);
-    }
-
-    function getChecklistItemsForVehicle(vehicleId = 'moto') {
-      const base = vehicleId === 'car'
+    function getChecklistItemsForVehicleType(type = 'moto') {
+      const base = type === 'car'
         ? [...SHARED_CHECKLIST_ITEMS, ...CAR_SPECIFIC_ITEMS]
         : [...SHARED_CHECKLIST_ITEMS, ...MOTO_SPECIFIC_ITEMS];
 
@@ -1143,32 +1109,42 @@
       return Array.from(all);
     }
 
-    function setActiveVehicleView(view) {
-      if (!['all', 'moto', 'car'].includes(view)) return;
-      state.activeVehicleView = view;
+    function syncVehicleDropdown() {
+      const select = document.getElementById('active-vehicle-select');
+      if (!select) return;
+      select.innerHTML = '';
+
+      state.settings.vehicles.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = `${v.name} (${v.type === 'car' ? 'Car' : 'Motorbike'})`;
+        select.appendChild(opt);
+      });
+
+      if (!state.settings.vehicles.some(v => v.id === state.activeVehicleId)) {
+        state.activeVehicleId = state.settings.vehicles[0]?.id || 'moto';
+      }
+      select.value = state.activeVehicleId;
+    }
+
+    function setActiveVehicle(vehicleId) {
+      if (!state.settings.vehicles.some(v => v.id === vehicleId)) return;
+      state.activeVehicleId = vehicleId;
+      saveSettingsToStorage();
       syncSettingsUI();
       renderAll();
     }
 
     function syncSettingsUI() {
-      const { unit, vehicles } = state.settings;
-      const view = state.activeVehicleView;
-
-      document.getElementById('view-all-btn').textContent = 'All Rides';
-      document.getElementById('view-moto-btn').textContent = vehicles.moto.name;
-      document.getElementById('view-car-btn').textContent = vehicles.car.name;
-
-      const activeBtnClass = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer truncate';
-      const inactiveBtnClass = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer truncate';
-
-      document.getElementById('view-all-btn').className = view === 'all' ? activeBtnClass : inactiveBtnClass;
-      document.getElementById('view-moto-btn').className = view === 'moto' ? activeBtnClass : inactiveBtnClass;
-      document.getElementById('view-car-btn').className = view === 'car' ? activeBtnClass : inactiveBtnClass;
-
-      document.getElementById('form-unit-label').textContent = unit;
+      const active = getActiveVehicle();
+      const metaEl = document.getElementById('active-vehicle-meta');
+      if (active && metaEl) {
+        metaEl.textContent = `Oil interval: ${formatDistance(active.oilInterval)} · Oil timer: ${active.oilTimerMonths} mo`;
+      }
+      document.getElementById('form-unit-label').textContent = state.settings.unit;
       document.getElementById('form-currency-label').textContent = state.settings.currency;
       document.querySelectorAll('.settings-unit-text').forEach(el => {
-        el.textContent = state.draftSettingsUnit || unit;
+        el.textContent = state.draftSettingsUnit || state.settings.unit;
       });
     }
 
@@ -1227,8 +1203,7 @@
     }
 
     function getScopedLogs() {
-      if (state.activeVehicleView === 'all') return state.logs;
-      return state.logs.filter(log => log.vehicleId === state.activeVehicleView);
+      return state.logs.filter(log => log.vehicleId === state.activeVehicleId);
     }
 
     function renderAll() {
@@ -1247,12 +1222,11 @@
       })[0];
     }
 
-    function computeOilMileageForVehicle(vehicleId, allLogs) {
-      const vLogs = allLogs.filter(l => l.vehicleId === vehicleId);
-      const interval = getVehicleOilInterval(vehicleId);
-      if (vLogs.length === 0) return { hasData: false, vehicleId, interval };
+    function computeOilMileageForVehicle(vehicle, allLogs) {
+      const vLogs = allLogs.filter(l => l.vehicleId === vehicle.id);
+      if (vLogs.length === 0) return { hasData: false };
 
-      const latestVLog = getLatestLogForVehicle(vehicleId, allLogs);
+      const latestVLog = getLatestLogForVehicle(vehicle.id, allLogs);
       const oilLogs = vLogs
         .filter(log => log.services.some(s => s.name.toLowerCase().includes('engine oil') && s.done))
         .sort((a, b) => {
@@ -1262,86 +1236,54 @@
         });
 
       const baseMileage = oilLogs.length > 0 ? oilLogs[0].mileage : latestVLog.mileage;
-      const dueMileage = baseMileage + interval;
+      const dueMileage = baseMileage + vehicle.oilInterval;
       const remaining = dueMileage - latestVLog.mileage;
 
-      return {
-        hasData: true,
-        vehicleId,
-        interval,
-        latestMileage: latestVLog.mileage,
-        dueMileage,
-        remaining
-      };
+      return { hasData: true, interval: vehicle.oilInterval, dueMileage, remaining };
     }
 
-    function computeOilTimerForVehicle(vehicleId, allLogs) {
-      const months = getVehicleOilTimerMonths(vehicleId);
+    function computeOilTimerForVehicle(vehicle, allLogs) {
       const oilLogs = allLogs
-        .filter(log => log.vehicleId === vehicleId && log.services.some(s => s.name.toLowerCase().includes('engine oil') && s.done))
+        .filter(log => log.vehicleId === vehicle.id && log.services.some(s => s.name.toLowerCase().includes('engine oil') && s.done))
         .sort((a, b) => {
           const cmpDate = b.date.localeCompare(a.date);
           if (cmpDate !== 0) return cmpDate;
           return b.mileage - a.mileage;
         });
 
-      if (oilLogs.length === 0) {
-        return { hasData: false, vehicleId, months };
-      }
+      if (oilLogs.length === 0) return { hasData: false, months: vehicle.oilTimerMonths };
 
       const lastOilDate = parseISODateToLocal(oilLogs[0].date);
-      if (!lastOilDate) return { hasData: false, vehicleId, months };
+      if (!lastOilDate) return { hasData: false, months: vehicle.oilTimerMonths };
 
-      const dueDate = addMonthsToDate(lastOilDate, months);
+      const dueDate = addMonthsToDate(lastOilDate, vehicle.oilTimerMonths);
       const now = new Date();
       const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const dueStart = new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate());
       const daysRemaining = Math.round((dueStart - todayStart) / (1000 * 60 * 60 * 24));
 
-      return {
-        hasData: true,
-        vehicleId,
-        months,
-        lastOilDate,
-        dueDate,
-        daysRemaining
-      };
+      return { hasData: true, months: vehicle.oilTimerMonths, dueDate, daysRemaining };
     }
 
     function renderSummaryCards() {
+      const active = getActiveVehicle();
       const scopedLogs = getScopedLogs();
-      const view = state.activeVehicleView;
 
-      // Card 1: Oil Change Mileage Reminder (Target Odometer to Change)
+      // Card 1: Oil Change Mileage Reminder
       const oilMileageCard = document.getElementById('oil-mileage-card');
       const oilMileageTitle = document.getElementById('stat-oil-mileage-title');
       const nextOilOdoEl = document.getElementById('stat-next-oil-odometer');
       const oilMileageBadge = document.getElementById('stat-oil-mileage-badge');
       const oilMileageRemaining = document.getElementById('stat-oil-mileage-remaining');
 
-      let mileageInfo = null;
-      if (view === 'all') {
-        const motoM = computeOilMileageForVehicle('moto', state.logs);
-        const carM = computeOilMileageForVehicle('car', state.logs);
-        const candidates = [motoM, carM].filter(m => m.hasData);
-        if (candidates.length > 0) {
-          candidates.sort((a, b) => a.remaining - b.remaining);
-          mileageInfo = candidates[0];
-          oilMileageTitle.textContent = `Oil Due KM (${getVehicleName(mileageInfo.vehicleId)})`;
-        } else {
-          oilMileageTitle.textContent = 'Oil Change Due KM';
-        }
-      } else {
-        oilMileageTitle.textContent = `Oil Due KM (${getVehicleName(view)})`;
-        const m = computeOilMileageForVehicle(view, state.logs);
-        if (m.hasData) mileageInfo = m;
-      }
+      oilMileageTitle.textContent = `Oil Due KM (${active.name})`;
+      const mileageInfo = computeOilMileageForVehicle(active, state.logs);
 
-      if (!mileageInfo) {
+      if (!mileageInfo.hasData) {
         nextOilOdoEl.textContent = '—';
         oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
         oilMileageBadge.textContent = 'No data';
-        oilMileageRemaining.textContent = '';
+        oilMileageRemaining.textContent = `Every ${formatDistance(active.oilInterval)}`;
         oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
       } else {
         nextOilOdoEl.textContent = formatDistance(mileageInfo.dueMileage);
@@ -1374,7 +1316,7 @@
         ? `Avg: ${formatMoney(avgCost)}`
         : 'Avg: ' + formatMoney(0);
 
-      // Card 3: Logs & Checklist Summary
+      // Card 3: Service Logs & Checklist Summary
       const completedItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.filter(s => s.done).length, 0);
       const totalItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.length, 0);
       document.getElementById('stat-log-count').textContent = String(scopedLogs.length);
@@ -1387,30 +1329,14 @@
       const badgeEl = document.getElementById('stat-oil-status-badge');
       const remainingEl = document.getElementById('stat-oil-remaining');
 
-      let timerInfo = null;
-      if (view === 'all') {
-        const motoTimer = computeOilTimerForVehicle('moto', state.logs);
-        const carTimer = computeOilTimerForVehicle('car', state.logs);
-        const candidates = [motoTimer, carTimer].filter(t => t.hasData);
-        if (candidates.length > 0) {
-          candidates.sort((a, b) => a.daysRemaining - b.daysRemaining);
-          timerInfo = candidates[0];
-          oilTitleEl.textContent = `Oil Timer (${getVehicleName(timerInfo.vehicleId)})`;
-        } else {
-          oilTitleEl.textContent = 'Oil Timer';
-        }
-      } else {
-        oilTitleEl.textContent = `Oil Timer (${getVehicleName(view)})`;
-        const t = computeOilTimerForVehicle(view, state.logs);
-        if (t.hasData) timerInfo = t;
-      }
+      oilTitleEl.textContent = `Oil Timer (${active.name})`;
+      const timerInfo = computeOilTimerForVehicle(active, state.logs);
 
-      if (!timerInfo) {
-        const fallbackMonths = getVehicleOilTimerMonths(view === 'car' ? 'car' : 'moto');
+      if (!timerInfo.hasData) {
         nextOilDateEl.textContent = '—';
         badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
         badgeEl.textContent = 'No oil log';
-        remainingEl.textContent = `${fallbackMonths} mo timer`;
+        remainingEl.textContent = `${active.oilTimerMonths} mo timer`;
         oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
         return;
       }
@@ -1480,8 +1406,6 @@
           const haystack = [
             log.date,
             formatDisplayDate(log.date),
-            getVehicleName(log.vehicleId),
-            log.vehicleId,
             String(log.mileage),
             String(log.price),
             log.shop,
@@ -1518,14 +1442,6 @@
       return filtered;
     }
 
-    function getVehicleBadgeHTML(vehicleId) {
-      const label = escapeHTML(getVehicleName(vehicleId));
-      if (vehicleId === 'car') {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900 border border-sky-200">${label}</span>`;
-      }
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300">${label}</span>`;
-    }
-
     function buildChecklistHTML(log) {
       if (!log.services || log.services.length === 0) {
         return `<span class="text-xs italic text-slate-400">No checklist items recorded</span>`;
@@ -1555,6 +1471,7 @@
     }
 
     function renderTable() {
+      const active = getActiveVehicle();
       const tbody = document.getElementById('maintenance-table-body');
       const mobileList = document.getElementById('maintenance-mobile-list');
       const emptyState = document.getElementById('empty-state');
@@ -1562,9 +1479,7 @@
       const filterLabel = document.getElementById('filter-count-label');
       const headingEl = document.getElementById('log-section-heading');
 
-      headingEl.textContent = state.activeVehicleView === 'all'
-        ? 'Maintenance & Service Checklist Log (All Rides)'
-        : `${getVehicleName(state.activeVehicleView)} — Maintenance & Service Log`;
+      headingEl.textContent = `${active.name} — Maintenance & Service Checklist Log`;
 
       const searchQuery = (document.getElementById('search-input').value || '').trim();
       const serviceFilter = document.getElementById('service-filter-select').value || 'ALL';
@@ -1586,8 +1501,7 @@
       if (rows.length === 0) {
         emptyState.classList.remove('hidden');
         if (scopedLogs.length === 0) {
-          const targetLabel = state.activeVehicleView === 'all' ? 'any vehicle' : getVehicleName(state.activeVehicleView);
-          document.getElementById('empty-state-title').textContent = `No logs for ${targetLabel} yet`;
+          document.getElementById('empty-state-title').textContent = `No logs for ${active.name} yet`;
           document.getElementById('empty-state-desc').textContent =
             'Tap "+ Add Log" to record a maintenance log with date, mileage, price, and checklist.';
         } else {
@@ -1604,7 +1518,6 @@
         const doneCount = log.services.filter(s => s.done).length;
         const totalCount = log.services.length;
         const checklistHTML = buildChecklistHTML(log);
-        const vehicleBadge = getVehicleBadgeHTML(log.vehicleId);
 
         const metaDetails = [
           log.shop ? `<span class="font-semibold text-slate-700">${escapeHTML(log.shop)}</span>` : '',
@@ -1616,10 +1529,7 @@
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-bold text-slate-900 text-sm">${escapeHTML(formatDisplayDate(log.date))}</span>
-                ${vehicleBadge}
-              </div>
+              <div class="font-bold text-slate-900 text-sm">${escapeHTML(formatDisplayDate(log.date))}</div>
               <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-900 text-amber-400 font-bold text-xs">
                   ${escapeHTML(formatDistance(log.mileage))}
@@ -1662,9 +1572,6 @@
           <td class="py-4 px-4 whitespace-nowrap">
             <div class="font-semibold text-slate-900">${escapeHTML(formatDisplayDate(log.date))}</div>
             <div class="text-xs text-slate-400 font-mono mt-0.5">${escapeHTML(log.date)}</div>
-          </td>
-          <td class="py-4 px-4 whitespace-nowrap">
-            ${vehicleBadge}
           </td>
           <td class="py-4 px-4 whitespace-nowrap">
             <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 font-bold text-xs tracking-wide">
@@ -1735,17 +1642,24 @@
 
     function populateFormVehicleSelect(selectedVehicleId) {
       const select = document.getElementById('entry-vehicle');
-      select.innerHTML = `
-        <option value="moto">${escapeHTML(getVehicleName('moto'))} (Motorcycle)</option>
-        <option value="car">${escapeHTML(getVehicleName('car'))} (Car)</option>
-      `;
-      select.value = selectedVehicleId === 'car' ? 'car' : 'moto';
+      select.innerHTML = '';
+
+      state.settings.vehicles.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = `${v.name} (${v.type === 'car' ? 'Car' : 'Motorbike'})`;
+        select.appendChild(opt);
+      });
+
+      select.value = state.settings.vehicles.some(v => v.id === selectedVehicleId)
+        ? selectedVehicleId
+        : state.activeVehicleId;
     }
 
     function handleFormVehicleChange() {
-      const vehicleId = document.getElementById('entry-vehicle').value === 'car' ? 'car' : 'moto';
-      document.getElementById('form-checklist-label').textContent = `${getVehicleName(vehicleId)} Service Checklist`;
-      renderFormChecklist(vehicleId);
+      const vehicle = getVehicleById(document.getElementById('entry-vehicle').value);
+      document.getElementById('form-checklist-label').textContent = `${vehicle.name} Service Checklist`;
+      renderFormChecklist(vehicle.type);
     }
 
     function openEntryModal(entryId = null) {
@@ -1776,24 +1690,23 @@
           if (s.done) state.draftCheckedServices.add(s.name);
         });
       } else {
-        const defaultVehicle = state.activeVehicleView === 'car' ? 'car' : 'moto';
         state.editingId = null;
         titleEl.textContent = 'Add Maintenance Entry';
-        populateFormVehicleSelect(defaultVehicle);
+        populateFormVehicleSelect(state.activeVehicleId);
         document.getElementById('entry-id').value = '';
         document.getElementById('entry-date').value = new Date().toISOString().split('T')[0];
 
-        const latestLog = getLatestLogForVehicle(defaultVehicle, state.logs);
+        const latestLog = getLatestLogForVehicle(state.activeVehicleId, state.logs);
         document.getElementById('entry-mileage').value = latestLog ? latestLog.mileage : '';
         document.getElementById('entry-price').value = '';
         document.getElementById('entry-shop').value = '';
         document.getElementById('entry-notes').value = '';
       }
 
-      const activeFormVehicle = document.getElementById('entry-vehicle').value === 'car' ? 'car' : 'moto';
-      document.getElementById('form-checklist-label').textContent = `${getVehicleName(activeFormVehicle)} Service Checklist`;
+      const activeFormVehicle = getVehicleById(document.getElementById('entry-vehicle').value);
+      document.getElementById('form-checklist-label').textContent = `${activeFormVehicle.name} Service Checklist`;
       document.getElementById('custom-service-input').value = '';
-      renderFormChecklist(activeFormVehicle);
+      renderFormChecklist(activeFormVehicle.type);
 
       modal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -1806,9 +1719,9 @@
       state.editingId = null;
     }
 
-    function renderFormChecklist(vehicleId = 'moto') {
+    function renderFormChecklist(vehicleType = 'moto') {
       const container = document.getElementById('checklist-items-container');
-      const presetItems = getChecklistItemsForVehicle(vehicleId);
+      const presetItems = getChecklistItemsForVehicleType(vehicleType);
 
       const items = [...presetItems];
       state.draftCheckedServices.forEach(checkedName => {
@@ -1843,7 +1756,7 @@
           } else {
             state.draftCheckedServices.delete(itemName);
           }
-          renderFormChecklist(vehicleId);
+          renderFormChecklist(vehicleType);
         });
 
         const textSpan = document.createElement('span');
@@ -1881,17 +1794,17 @@
 
       state.draftCheckedServices.add(finalName);
       input.value = '';
-      const activeFormVehicle = document.getElementById('entry-vehicle').value === 'car' ? 'car' : 'moto';
-      renderFormChecklist(activeFormVehicle);
+      const activeFormVehicle = getVehicleById(document.getElementById('entry-vehicle').value);
+      renderFormChecklist(activeFormVehicle.type);
     }
 
     function selectAllChecklist(selectAll) {
       state.draftCheckedServices.clear();
-      const activeFormVehicle = document.getElementById('entry-vehicle').value === 'car' ? 'car' : 'moto';
+      const activeFormVehicle = getVehicleById(document.getElementById('entry-vehicle').value);
       if (selectAll) {
-        getChecklistItemsForVehicle(activeFormVehicle).forEach(item => state.draftCheckedServices.add(item));
+        getChecklistItemsForVehicleType(activeFormVehicle.type).forEach(item => state.draftCheckedServices.add(item));
       }
-      renderFormChecklist(activeFormVehicle);
+      renderFormChecklist(activeFormVehicle.type);
     }
 
     function handleFormSubmit(event) {
@@ -1901,7 +1814,7 @@
       errorBox.classList.add('hidden');
       errorBox.textContent = '';
 
-      const vehicleId = document.getElementById('entry-vehicle').value === 'car' ? 'car' : 'moto';
+      const vehicle = getVehicleById(document.getElementById('entry-vehicle').value);
       const dateVal = document.getElementById('entry-date').value;
       const mileageVal = Number(document.getElementById('entry-mileage').value);
       const priceVal = Number(document.getElementById('entry-price').value);
@@ -1941,7 +1854,7 @@
           if (idx !== -1) {
             state.logs[idx] = {
               ...state.logs[idx],
-              vehicleId,
+              vehicleId: vehicle.id,
               date: dateVal,
               mileage: Math.round(mileageVal),
               price: Number(priceVal.toFixed(2)),
@@ -1950,11 +1863,11 @@
               services: servicesList
             };
           }
-          showNotification(`Updated ${getVehicleName(vehicleId)} log.`, 'success');
+          showNotification(`Updated ${vehicle.name} log.`, 'success');
         } else {
           const newEntry = {
             id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            vehicleId,
+            vehicleId: vehicle.id,
             date: dateVal,
             mileage: Math.round(mileageVal),
             price: Number(priceVal.toFixed(2)),
@@ -1963,7 +1876,7 @@
             services: servicesList
           };
           state.logs.unshift(newEntry);
-          showNotification(`Added ${getVehicleName(vehicleId)} maintenance log.`, 'success');
+          showNotification(`Added ${vehicle.name} maintenance log.`, 'success');
         }
 
         saveLogsToStorage();
@@ -1985,13 +1898,14 @@
       const target = state.logs.find(l => l.id === entryId);
       if (!target) return;
 
+      const vehicle = getVehicleById(target.vehicleId);
       state.logs = state.logs.filter(l => l.id !== entryId);
       saveLogsToStorage();
       renderAll();
-      showNotification(`Removed ${getVehicleName(target.vehicleId)} entry from ${formatDisplayDate(target.date)}.`, 'info');
+      showNotification(`Removed ${vehicle.name} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
-    // Settings Popup Modal Handlers
+    // Settings Popup Modal Handlers (Multiple Vehicles)
     function setSettingsDraftUnit(unit) {
       if (unit !== 'km' && unit !== 'mi') return;
       state.draftSettingsUnit = unit;
@@ -2013,18 +1927,129 @@
       });
     }
 
+    function renderDraftVehiclesList() {
+      const container = document.getElementById('draft-vehicles-container');
+      container.innerHTML = '';
+
+      state.draftVehicles.forEach((v, idx) => {
+        const cardStyle = v.type === 'car'
+          ? 'bg-sky-50/60 border-sky-200'
+          : 'bg-amber-50/60 border-amber-200';
+
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-xl border ${cardStyle} space-y-2.5`;
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <select
+                onchange="updateDraftVehicle(${idx}, 'type', this.value)"
+                class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900 cursor-pointer"
+              >
+                <option value="moto" ${v.type === 'moto' ? 'selected' : ''}>Motorbike</option>
+                <option value="car" ${v.type === 'car' ? 'selected' : ''}>Car</option>
+              </select>
+              <span class="text-[11px] font-semibold text-slate-500">Vehicle #${idx + 1}</span>
+            </div>
+            ${state.draftVehicles.length > 1 ? `
+              <button
+                type="button"
+                onclick="removeDraftVehicle(${idx})"
+                class="px-2 py-1 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition cursor-pointer"
+              >
+                Remove
+              </button>
+            ` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Display Name</label>
+              <input
+                type="text"
+                value="${escapeHTML(v.name)}"
+                oninput="updateDraftVehicle(${idx}, 'name', this.value)"
+                required
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">
+                Oil Interval (<span class="settings-unit-text">${escapeHTML(state.draftSettingsUnit)}</span>)
+              </label>
+              <input
+                type="number"
+                value="${escapeHTML(v.oilInterval)}"
+                oninput="updateDraftVehicle(${idx}, 'oilInterval', this.value)"
+                min="500"
+                max="100000"
+                step="100"
+                required
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Oil Timer (Months)</label>
+              <input
+                type="number"
+                value="${escapeHTML(v.oilTimerMonths)}"
+                oninput="updateDraftVehicle(${idx}, 'oilTimerMonths', this.value)"
+                min="1"
+                max="36"
+                step="1"
+                required
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+              />
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function updateDraftVehicle(idx, field, value) {
+      const target = state.draftVehicles[idx];
+      if (!target) return;
+      if (field === 'type') {
+        const nextType = value === 'car' ? 'car' : 'moto';
+        target.type = nextType;
+        target.oilTimerMonths = nextType === 'car' ? 6 : 3;
+        target.oilInterval = nextType === 'car' ? 10000 : 3000;
+        renderDraftVehiclesList();
+      } else if (field === 'name') {
+        target.name = value;
+      } else if (field === 'oilInterval') {
+        target.oilInterval = Number(value);
+      } else if (field === 'oilTimerMonths') {
+        target.oilTimerMonths = Number(value);
+      }
+    }
+
+    function addDraftVehicle(type = 'moto') {
+      const isCar = type === 'car';
+      const count = state.draftVehicles.filter(v => v.type === type).length + 1;
+      state.draftVehicles.push({
+        id: `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: isCar ? 'car' : 'moto',
+        name: isCar ? `Car ${count}` : `Motorbike ${count}`,
+        oilInterval: isCar ? 10000 : 3000,
+        oilTimerMonths: isCar ? 6 : 3
+      });
+      renderDraftVehiclesList();
+    }
+
+    function removeDraftVehicle(idx) {
+      if (state.draftVehicles.length <= 1) return;
+      state.draftVehicles.splice(idx, 1);
+      renderDraftVehiclesList();
+    }
+
     function openVehicleSettingsModal() {
+      document.getElementById('settings-error-box').classList.add('hidden');
       state.draftSettingsUnit = state.settings.unit;
-      syncSettingsDraftUnitButtons();
+      state.draftVehicles = state.settings.vehicles.map(v => ({ ...v }));
       document.getElementById('modal-currency-select').value = state.settings.currency;
 
-      document.getElementById('moto-name-input').value = state.settings.vehicles.moto.name;
-      document.getElementById('moto-interval-input').value = state.settings.vehicles.moto.oilInterval;
-      document.getElementById('moto-timer-input').value = getVehicleOilTimerMonths('moto');
-
-      document.getElementById('car-name-input').value = state.settings.vehicles.car.name;
-      document.getElementById('car-interval-input').value = state.settings.vehicles.car.oilInterval;
-      document.getElementById('car-timer-input').value = getVehicleOilTimerMonths('car');
+      syncSettingsDraftUnitButtons();
+      renderDraftVehiclesList();
 
       document.getElementById('vehicle-settings-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -2037,41 +2062,53 @@
 
     function handleVehicleSettingsSubmit(event) {
       event.preventDefault();
-      const currency = document.getElementById('modal-currency-select').value;
-      const motoName = (document.getElementById('moto-name-input').value || '').trim() || 'Motorbike';
-      const carName = (document.getElementById('car-name-input').value || '').trim() || 'Car';
-      const motoTimer = Number(document.getElementById('moto-timer-input').value);
-      const carTimer = Number(document.getElementById('car-timer-input').value);
-      const motoInterval = Number(document.getElementById('moto-interval-input').value);
-      const carInterval = Number(document.getElementById('car-interval-input').value);
+      const errorBox = document.getElementById('settings-error-box');
+      errorBox.classList.add('hidden');
 
-      if (!Number.isFinite(motoTimer) || motoTimer < 1 || motoTimer > 36 || !Number.isFinite(carTimer) || carTimer < 1 || carTimer > 36) {
-        showNotification('Oil timers must be between 1 and 36 months.', 'error');
+      const currency = document.getElementById('modal-currency-select').value;
+      const cleaned = state.draftVehicles.map((v, idx) => ({
+        id: v.id || `veh-${idx + 1}`,
+        type: v.type === 'car' ? 'car' : 'moto',
+        name: String(v.name || '').trim() || (v.type === 'car' ? 'Car' : 'Motorbike'),
+        oilInterval: Number(v.oilInterval),
+        oilTimerMonths: Number(v.oilTimerMonths)
+      }));
+
+      if (cleaned.length === 0) {
+        errorBox.textContent = 'Keep at least one vehicle in your garage.';
+        errorBox.classList.remove('hidden');
         return;
       }
-      if (!Number.isFinite(motoInterval) || motoInterval < 100 || !Number.isFinite(carInterval) || carInterval < 100) {
-        showNotification('Oil intervals must be at least 100.', 'error');
-        return;
+
+      for (const v of cleaned) {
+        if (!Number.isFinite(v.oilTimerMonths) || v.oilTimerMonths < 1 || v.oilTimerMonths > 36) {
+          errorBox.textContent = `Oil timer for "${v.name}" must be between 1 and 36 months.`;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (!Number.isFinite(v.oilInterval) || v.oilInterval < 100) {
+          errorBox.textContent = `Oil interval for "${v.name}" must be at least 100.`;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        v.oilInterval = Math.round(v.oilInterval);
+        v.oilTimerMonths = Math.round(v.oilTimerMonths);
       }
 
       state.settings.unit = state.draftSettingsUnit;
       state.settings.currency = ['RM', '$', '€', '£'].includes(currency) ? currency : 'RM';
-      state.settings.vehicles.moto = {
-        name: motoName,
-        oilInterval: Math.round(motoInterval),
-        oilTimerMonths: Math.round(motoTimer)
-      };
-      state.settings.vehicles.car = {
-        name: carName,
-        oilInterval: Math.round(carInterval),
-        oilTimerMonths: Math.round(carTimer)
-      };
+      state.settings.vehicles = cleaned;
+
+      if (!cleaned.some(v => v.id === state.activeVehicleId)) {
+        state.activeVehicleId = cleaned[0].id;
+      }
 
       saveSettingsToStorage();
+      syncVehicleDropdown();
       syncSettingsUI();
       closeVehicleSettingsModal();
       renderAll();
-      showNotification('Saved settings.', 'success');
+      showNotification('Saved garage settings.', 'success');
     }
 
     function openResetModal() {
@@ -2085,11 +2122,12 @@
     }
 
     function loadSampleData(showToast = false) {
-      state.logs = getSampleLogs();
+      const validIds = new Set(state.settings.vehicles.map(v => v.id));
+      state.logs = normalizeLogs(getSampleLogs(), validIds);
       saveLogsToStorage();
       renderAll();
       if (showToast) {
-        showNotification('Sample motorbike and car maintenance logs restored.', 'success');
+        showNotification('Sample garage maintenance logs restored.', 'success');
       }
     }
 
@@ -2104,9 +2142,14 @@
       try {
         const backupPayload = {
           app: 'MotoLog',
-          version: 3,
+          version: 4,
           exportedAt: new Date().toISOString(),
-          settings: state.settings,
+          settings: {
+            unit: state.settings.unit,
+            currency: state.settings.currency,
+            activeVehicleId: state.activeVehicleId,
+            vehicles: state.settings.vehicles
+          },
           customItems: state.customItems,
           logs: state.logs
         };
@@ -2159,44 +2202,29 @@
           return;
         }
 
-        state.logs = normalizeLogs(rawLogs);
+        if (parsed?.settings && typeof parsed.settings === 'object') {
+          const legacyInterval = Number(parsed.settings.oilInterval) > 0
+            ? Math.round(Number(parsed.settings.oilInterval))
+            : 3000;
+          const vehicles = normalizeVehiclesList(parsed.settings.vehicles, legacyInterval);
+          state.settings = {
+            unit: parsed.settings.unit === 'mi' ? 'mi' : 'km',
+            currency: ['RM', '$', '€', '£'].includes(parsed.settings.currency) ? parsed.settings.currency : state.settings.currency,
+            vehicles
+          };
+          const savedActive = parsed.settings.activeVehicleId;
+          state.activeVehicleId = vehicles.some(v => v.id === savedActive) ? savedActive : vehicles[0].id;
+          saveSettingsToStorage();
+          syncVehicleDropdown();
+          syncSettingsUI();
+        }
+
+        const validIds = new Set(state.settings.vehicles.map(v => v.id));
+        state.logs = normalizeLogs(rawLogs, validIds);
 
         if (Array.isArray(parsed?.customItems)) {
           state.customItems = parsed.customItems.map(item => String(item || '').trim()).filter(Boolean);
           saveCustomItemsToStorage();
-        }
-
-        if (parsed?.settings && typeof parsed.settings === 'object') {
-          const legacyInterval = Number(parsed.settings.oilInterval) > 0
-            ? Math.round(Number(parsed.settings.oilInterval))
-            : state.settings.vehicles.moto.oilInterval;
-
-          state.settings = {
-            unit: parsed.settings.unit === 'mi' ? 'mi' : 'km',
-            currency: ['RM', '$', '€', '£'].includes(parsed.settings.currency) ? parsed.settings.currency : state.settings.currency,
-            vehicles: {
-              moto: {
-                name: String(parsed.settings?.vehicles?.moto?.name || state.settings.vehicles.moto.name).trim() || 'Motorbike',
-                oilInterval: Number(parsed.settings?.vehicles?.moto?.oilInterval) > 0
-                  ? Math.round(Number(parsed.settings.vehicles.moto.oilInterval))
-                  : legacyInterval,
-                oilTimerMonths: Number(parsed.settings?.vehicles?.moto?.oilTimerMonths) > 0
-                  ? Math.round(Number(parsed.settings.vehicles.moto.oilTimerMonths))
-                  : state.settings.vehicles.moto.oilTimerMonths
-              },
-              car: {
-                name: String(parsed.settings?.vehicles?.car?.name || state.settings.vehicles.car.name).trim() || 'Car',
-                oilInterval: Number(parsed.settings?.vehicles?.car?.oilInterval) > 0
-                  ? Math.round(Number(parsed.settings.vehicles.car.oilInterval))
-                  : state.settings.vehicles.car.oilInterval,
-                oilTimerMonths: Number(parsed.settings?.vehicles?.car?.oilTimerMonths) > 0
-                  ? Math.round(Number(parsed.settings.vehicles.car.oilTimerMonths))
-                  : state.settings.vehicles.car.oilTimerMonths
-              }
-            }
-          };
-          saveSettingsToStorage();
-          syncSettingsUI();
         }
 
         saveLogsToStorage();
@@ -2210,6 +2238,7 @@
     }
 
     function exportToCSV() {
+      const active = getActiveVehicle();
       const exportRows = getFilteredAndSortedLogs();
       if (exportRows.length === 0) {
         showNotification('There are no maintenance logs to export.', 'error');
@@ -2242,7 +2271,7 @@
         const pendingItems = log.services.filter(s => !s.done).map(s => s.name).join('; ');
         return [
           escapeCSV(log.date),
-          escapeCSV(getVehicleName(log.vehicleId)),
+          escapeCSV(active.name),
           escapeCSV(log.mileage),
           escapeCSV(Number(log.price).toFixed(2)),
           escapeCSV(log.shop),
@@ -2259,13 +2288,13 @@
       const link = document.createElement('a');
       const todayStr = new Date().toISOString().split('T')[0];
       link.setAttribute('href', url);
-      link.setAttribute('download', `motolog-maintenance-${todayStr}.csv`);
+      link.setAttribute('download', `motolog-${active.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${todayStr}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      showNotification(`Exported ${rows.length} maintenance log(s) to CSV.`, 'success');
+      showNotification(`Exported ${rows.length} ${active.name} log(s) to CSV.`, 'success');
     }
 
     let notificationTimer = null;

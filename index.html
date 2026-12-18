@@ -76,11 +76,11 @@
       <div class="flex items-center justify-between gap-2 min-w-0">
         <!-- Brand Identity -->
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/25 shrink-0">
-            <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-            </svg>
-          </div>
+          <img
+            src="./apple-touch-icon.png?v=2"
+            alt="MotoLog logo"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-lg shadow-orange-600/25 shrink-0"
+          />
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 class="text-base sm:text-xl font-bold tracking-tight text-white truncate">MotoLog</h1>
@@ -1421,7 +1421,7 @@
           case 'price_desc':
             return b.price - a.price || b.date.localeCompare(a.date);
           case 'price_asc':
-            return a.price - b.price || b.date.localeCompare(b.date);
+            return a.price - b.price || b.date.localeCompare(a.date);
           case 'date_desc':
           default:
             return b.date.localeCompare(a.date) || b.mileage - a.mileage;
@@ -1894,7 +1894,7 @@
       showNotification(`Removed ${vehicle.name} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
-    // Settings Popup Modal Handlers
+    // Settings Popup Modal Handlers (Multiple Vehicles)
     function setSettingsDraftUnit(unit) {
       if (unit !== 'km' && unit !== 'mi') return;
       state.draftSettingsUnit = unit;
@@ -2047,7 +2047,6 @@
     }
 
     function closeVehicleSettingsModal() {
-      // Restore applied theme if user cancelled without saving
       applyThemeClass(state.darkMode);
       document.getElementById('vehicle-settings-modal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');

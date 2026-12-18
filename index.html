@@ -14,6 +14,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -21,7 +22,7 @@
           },
           boxShadow: {
             'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
-            'modal': '0 25px 50px -12px rgba(9, 13, 22, 0.35)',
+            'modal': '0 25px 50px -12px rgba(9, 13, 22, 0.45)',
           }
         }
       }
@@ -37,9 +38,15 @@
       background: #f1f5f9;
       border-radius: 9999px;
     }
+    .dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
@@ -61,10 +68,10 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col overflow-x-clip selection:bg-amber-500/20 selection:text-amber-900">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-clip transition-colors duration-150 selection:bg-amber-500/20 selection:text-amber-900 dark:selection:text-amber-200">
 
   <!-- Top Garage Header Bar -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 w-full overflow-x-clip">
+  <header class="bg-slate-900 dark:bg-slate-900/95 text-white border-b border-slate-800 sticky top-0 z-30 w-full overflow-x-clip">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 space-y-2.5">
       <div class="flex items-center justify-between gap-2 min-w-0">
         <!-- Brand Identity -->
@@ -91,7 +98,7 @@
             type="button"
             onclick="openVehicleSettingsModal()"
             class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
-            title="Settings (Vehicles, Unit, Currency, Oil Intervals & Timers)"
+            title="Settings (Vehicles, Theme, Unit, Currency, Oil Intervals & Timers)"
             aria-label="Open Settings"
           >
             <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -139,7 +146,7 @@
       <button
         type="button"
         onclick="hideNotification()"
-        class="text-xs font-semibold opacity-75 hover:opacity-100 px-2 py-1 rounded-lg hover:bg-black/5 transition shrink-0 cursor-pointer"
+        class="text-xs font-semibold opacity-75 hover:opacity-100 px-2 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition shrink-0 cursor-pointer"
         aria-label="Dismiss notification"
       >
         Dismiss
@@ -153,53 +160,53 @@
     <!-- 1. Top Summary Cards -->
     <section aria-label="Maintenance Summary Metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
       <!-- Card 1: Oil Change Mileage Reminder -->
-      <div id="oil-mileage-card" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0">
+      <div id="oil-mileage-card" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p id="stat-oil-mileage-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Oil Change Due KM</p>
-            <p id="stat-next-oil-odometer" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">—</p>
+            <p id="stat-oil-mileage-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Oil Change Due KM</p>
+            <p id="stat-next-oil-odometer" class="text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight truncate">—</p>
           </div>
-          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
             </svg>
           </div>
         </div>
-        <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1">
-          <span id="stat-oil-mileage-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+        <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-1">
+          <span id="stat-oil-mileage-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
             Awaiting log
           </span>
-          <span id="stat-oil-mileage-remaining" class="text-[11px] text-slate-500 font-medium"></span>
+          <span id="stat-oil-mileage-remaining" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium"></span>
         </div>
       </div>
 
       <!-- Card 2: Total Spent -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between min-w-0">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Total Spend</p>
-            <p id="stat-total-spent" class="text-base sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">RM 0.00</p>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Total Spend</p>
+            <p id="stat-total-spent" class="text-base sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight truncate">RM 0.00</p>
           </div>
-          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
               <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
             </svg>
           </div>
         </div>
-        <p id="stat-avg-cost" class="text-[11px] sm:text-xs text-slate-500 mt-2.5 pt-2 border-t border-slate-100 truncate">
+        <p id="stat-avg-cost" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate">
           Avg: RM 0.00
         </p>
       </div>
 
       <!-- Card 3: Service Logs & Checklist -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between min-w-0">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Service Logs</p>
-            <p id="stat-log-count" class="text-lg sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">0</p>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Service Logs</p>
+            <p id="stat-log-count" class="text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight">0</p>
           </div>
-          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
               <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
@@ -207,36 +214,36 @@
             </svg>
           </div>
         </div>
-        <p id="stat-checklist-summary" class="text-[11px] sm:text-xs text-slate-500 mt-2.5 pt-2 border-t border-slate-100 truncate">
+        <p id="stat-checklist-summary" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate">
           0 items done
         </p>
       </div>
 
       <!-- Card 4: Next Oil Timer (Date-Based) -->
-      <div id="oil-reminder-card" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0">
+      <div id="oil-reminder-card" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p id="stat-oil-card-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Oil Timer</p>
-            <p id="stat-next-oil-date" class="text-base sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight truncate">—</p>
+            <p id="stat-oil-card-title" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Oil Timer</p>
+            <p id="stat-next-oil-date" class="text-base sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight truncate">—</p>
           </div>
-          <div id="oil-icon-badge" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+          <div id="oil-icon-badge" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           </div>
         </div>
-        <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1">
-          <span id="stat-oil-status-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+        <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-1">
+          <span id="stat-oil-status-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
             Awaiting log
           </span>
-          <span id="stat-oil-remaining" class="text-[11px] text-slate-500 font-medium"></span>
+          <span id="stat-oil-remaining" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium"></span>
         </div>
       </div>
     </section>
 
     <!-- 2. Search, Filter, Sort & Data Toolbar -->
-    <section aria-label="Search and Filter Controls" class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card space-y-3 min-w-0">
+    <section aria-label="Search and Filter Controls" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card space-y-3 min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <!-- Search Input -->
         <div class="relative sm:col-span-2 lg:col-span-2">
@@ -249,7 +256,7 @@
             id="search-input"
             oninput="renderTable()"
             placeholder="Search notes, shop, date, or mileage..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition"
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition"
           />
         </div>
 
@@ -259,7 +266,7 @@
             id="service-filter-select"
             onchange="renderTable()"
             aria-label="Filter by Service Item"
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-xs sm:text-sm text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/80 text-xs sm:text-sm text-slate-900 dark:text-white font-medium focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer"
           >
             <option value="ALL">All Service Types</option>
           </select>
@@ -271,7 +278,7 @@
             id="sort-select"
             onchange="renderTable()"
             aria-label="Sort Maintenance Entries"
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-xs sm:text-sm text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/80 text-xs sm:text-sm text-slate-900 dark:text-white font-medium focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer"
           >
             <option value="date_desc">Date: Newest First</option>
             <option value="date_asc">Date: Oldest First</option>
@@ -284,88 +291,74 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 pt-2.5 border-t border-slate-100">
-        <div class="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2">
-          <button
-            type="button"
-            onclick="openEntryModal()"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-            </svg>
-            <span>New Entry</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="exportToCSV()"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Export CSV</span>
-          </button>
-
-          <button
-            type="button"
-            id="export-json-btn"
-            onclick="exportToJSON()"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Export JSON</span>
-          </button>
-
-          <button
-            type="button"
-            id="import-json-btn"
-            onclick="triggerImportJSON()"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/80 text-amber-950 text-xs font-semibold transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            <span>Import JSON</span>
-          </button>
-          <input
-            type="file"
-            id="import-json-input"
-            accept=".json,application/json"
-            onchange="handleImportJSONFile(event)"
-            class="hidden"
-          />
-        </div>
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="openEntryModal()"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 hover:bg-slate-800 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-400 dark:text-slate-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+          <span>New Entry</span>
+        </button>
 
         <button
           type="button"
-          onclick="openResetModal()"
-          class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-slate-700 hover:text-amber-900 text-xs font-semibold transition cursor-pointer"
+          onclick="exportToCSV()"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
+          <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Sample / Reset</span>
+          <span>Export CSV</span>
         </button>
+
+        <button
+          type="button"
+          id="export-json-btn"
+          onclick="exportToJSON()"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+
+        <button
+          type="button"
+          id="import-json-btn"
+          onclick="triggerImportJSON()"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 hover:bg-amber-100/80 dark:hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-semibold transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Import JSON</span>
+        </button>
+        <input
+          type="file"
+          id="import-json-input"
+          accept=".json,application/json"
+          onchange="handleImportJSONFile(event)"
+          class="hidden"
+        />
       </div>
 
       <!-- Active Filter Summary Strip -->
-      <div id="filter-status-bar" class="hidden pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+      <div id="filter-status-bar" class="hidden pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
         <span id="filter-count-label">Showing 0 entries</span>
         <button
           type="button"
           onclick="clearFilters()"
-          class="font-semibold text-amber-700 hover:text-amber-800 underline underline-offset-2 cursor-pointer"
+          class="font-semibold text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 underline underline-offset-2 cursor-pointer"
         >
           Reset filters
         </button>
@@ -373,25 +366,25 @@
     </section>
 
     <!-- 3. Maintenance Checklist Log: Mobile Cards (< md) + Desktop Table (>= md) -->
-    <section aria-label="Maintenance Checklist Log" class="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden min-w-0">
-      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+    <section aria-label="Maintenance Checklist Log" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card overflow-hidden min-w-0">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
         <div>
-          <h2 id="log-section-heading" class="text-sm sm:text-base font-bold text-slate-900">Maintenance &amp; Service Checklist Log</h2>
-          <p class="text-xs text-slate-500">Tap any service checkbox badge to toggle completion, or edit full details.</p>
+          <h2 id="log-section-heading" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Maintenance &amp; Service Checklist Log</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tap any service checkbox badge to toggle completion, or edit full details.</p>
         </div>
-        <div class="text-[11px] sm:text-xs font-medium text-slate-500">
-          Saved in browser (<span class="font-semibold text-slate-700">localStorage</span>)
+        <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+          Saved in browser (<span class="font-semibold text-slate-700 dark:text-slate-200">localStorage</span>)
         </div>
       </div>
 
       <!-- Mobile Card List -->
-      <div id="maintenance-mobile-list" class="md:hidden divide-y divide-slate-200/80"></div>
+      <div id="maintenance-mobile-list" class="md:hidden divide-y divide-slate-200/80 dark:divide-slate-800"></div>
 
       <!-- Desktop Table -->
       <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
+            <tr class="bg-slate-900 dark:bg-slate-950 text-slate-200 text-xs uppercase tracking-wider">
               <th class="py-3.5 px-4 font-semibold w-[145px]">Date</th>
               <th class="py-3.5 px-4 font-semibold w-[145px]">Mileage</th>
               <th class="py-3.5 px-4 font-semibold">Services Done (Checklist)</th>
@@ -399,20 +392,20 @@
               <th class="py-3.5 px-4 font-semibold w-[125px] text-center">Actions</th>
             </tr>
           </thead>
-          <tbody id="maintenance-table-body" class="divide-y divide-slate-200/80 text-sm"></tbody>
+          <tbody id="maintenance-table-body" class="divide-y divide-slate-200/80 dark:divide-slate-800 text-sm"></tbody>
         </table>
       </div>
 
       <!-- Empty State -->
       <div id="empty-state" class="hidden py-12 px-5 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 11l3 3L22 4"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
         </div>
-        <h3 id="empty-state-title" class="text-base font-bold text-slate-900">No maintenance logs found</h3>
-        <p id="empty-state-desc" class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1">
+        <h3 id="empty-state-title" class="text-base font-bold text-slate-900 dark:text-white">No maintenance logs found</h3>
+        <p id="empty-state-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
           Tap "+ Add Log" to record a maintenance log with date, mileage, price, and checklist.
         </p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -423,21 +416,14 @@
           >
             + Add Service Entry
           </button>
-          <button
-            type="button"
-            onclick="loadSampleData(true)"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 transition cursor-pointer"
-          >
-            Load Sample Garage Logs
-          </button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white py-3.5 mt-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-500 text-center sm:text-left">
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3.5 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
       <span>MotoLog Multi-Vehicle Maintenance Ledger</span>
       <span>Stored locally in your browser.</span>
     </div>
@@ -456,8 +442,8 @@
     <div class="min-h-screen px-3 sm:px-4 py-4 sm:py-6 flex items-end sm:items-center justify-center">
       <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeEntryModal()"></div>
 
-      <div class="relative bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-modal overflow-hidden modal-panel z-10">
-        <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
+      <div class="relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
+        <div class="bg-slate-900 dark:bg-slate-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 id="entry-modal-title" class="text-base sm:text-lg font-bold">Add Maintenance Entry</h2>
             <p class="text-[11px] sm:text-xs text-slate-400">Choose vehicle, odometer, cost, and checklist</p>
@@ -477,36 +463,36 @@
         <form id="maintenance-form" onsubmit="handleFormSubmit(event)" class="p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[78vh] overflow-y-auto">
           <input type="hidden" id="entry-id" />
 
-          <div id="form-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 font-medium"></div>
+          <div id="form-error-box" class="hidden rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 dark:text-red-300 font-medium"></div>
 
           <!-- Vehicle Selector inside Form -->
           <div>
-            <label for="entry-vehicle" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+            <label for="entry-vehicle" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
               Vehicle <span class="text-red-500">*</span>
             </label>
             <select
               id="entry-vehicle"
               onchange="handleFormVehicleChange()"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 cursor-pointer"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800 text-sm text-slate-900 dark:text-white font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 cursor-pointer"
             ></select>
           </div>
 
           <!-- Row 1: Date, Mileage, Price -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <div>
-              <label for="entry-date" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              <label for="entry-date" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 Date <span class="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 id="entry-date"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
               />
             </div>
 
             <div>
-              <label for="entry-mileage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              <label for="entry-mileage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 Mileage (<span id="form-unit-label">km</span>) <span class="text-red-500">*</span>
               </label>
               <input
@@ -517,12 +503,12 @@
                 step="1"
                 required
                 placeholder="e.g. 12500"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
               />
             </div>
 
             <div>
-              <label for="entry-price" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              <label for="entry-price" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 Price (<span id="form-currency-label">RM</span>) <span class="text-red-500">*</span>
               </label>
               <input
@@ -533,7 +519,7 @@
                 step="0.01"
                 required
                 placeholder="e.g. 145.00"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
               />
             </div>
           </div>
@@ -541,25 +527,25 @@
           <!-- Row 2: Shop Name & Notes -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <label for="entry-shop" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              <label for="entry-shop" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 Workshop / Shop
               </label>
               <input
                 type="text"
                 id="entry-shop"
                 placeholder="e.g. Apex Garage"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
               />
             </div>
             <div>
-              <label for="entry-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              <label for="entry-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                 Notes
               </label>
               <input
                 type="text"
                 id="entry-notes"
                 placeholder="e.g. Oil grade, part numbers, remarks"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
               />
             </div>
           </div>
@@ -567,29 +553,29 @@
           <!-- Row 3: Service Checklist -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <label id="form-checklist-label" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label id="form-checklist-label" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                 Service Checklist
               </label>
               <div class="flex items-center gap-2 text-xs">
                 <button
                   type="button"
                   onclick="selectAllChecklist(true)"
-                  class="text-amber-700 hover:text-amber-800 font-semibold cursor-pointer"
+                  class="text-amber-700 dark:text-amber-400 hover:text-amber-800 font-semibold cursor-pointer"
                 >
                   Select All
                 </button>
-                <span class="text-slate-300">|</span>
+                <span class="text-slate-300 dark:text-slate-600">|</span>
                 <button
                   type="button"
                   onclick="selectAllChecklist(false)"
-                  class="text-slate-500 hover:text-slate-700 font-semibold cursor-pointer"
+                  class="text-slate-500 dark:text-slate-400 hover:text-slate-700 font-semibold cursor-pointer"
                 >
                   Clear All
                 </button>
               </div>
             </div>
 
-            <div id="checklist-items-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/90 max-h-52 overflow-y-auto"></div>
+            <div id="checklist-items-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700 max-h-52 overflow-y-auto"></div>
 
             <div class="mt-2.5 flex gap-2">
               <input
@@ -597,12 +583,12 @@
                 id="custom-service-input"
                 placeholder="Add custom service item..."
                 onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addCustomServiceItem(); }"
-                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
               />
               <button
                 type="button"
                 onclick="addCustomServiceItem()"
-                class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+                class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold transition cursor-pointer shrink-0"
               >
                 <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
@@ -612,11 +598,11 @@
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
             <button
               type="button"
               onclick="closeEntryModal()"
-              class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
             >
               Cancel
             </button>
@@ -633,7 +619,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: SETTINGS POPUP (MULTIPLE VEHICLES, UNIT, CURRENCY, TIMERS)
+       MODAL 2: SETTINGS POPUP (THEME SWITCH, VEHICLES, UNIT, CURRENCY, RESET)
        ===================================================================== -->
   <div
     id="vehicle-settings-modal"
@@ -644,11 +630,11 @@
   >
     <div class="min-h-screen px-4 py-6 flex items-center justify-center">
       <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeVehicleSettingsModal()"></div>
-      <div class="relative bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-modal overflow-hidden modal-panel z-10">
-        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
+      <div class="relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
+        <div class="bg-slate-900 dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 id="vehicle-settings-title" class="text-base sm:text-lg font-bold">Settings &amp; Vehicles</h2>
-            <p class="text-xs text-slate-400">Manage multiple cars/motorbikes, unit, currency, oil intervals &amp; timers</p>
+            <p class="text-xs text-slate-400">Appearance, vehicles, unit, currency, oil intervals &amp; timers</p>
           </div>
           <button
             type="button"
@@ -663,18 +649,50 @@
         </div>
 
         <form onsubmit="handleVehicleSettingsSubmit(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
-          <div id="settings-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 font-medium"></div>
+          <div id="settings-error-box" class="hidden rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 dark:text-red-300 font-medium"></div>
 
-          <!-- Global Unit & Currency -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Appearance: Sun / Moon Switch + Unit & Currency -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Dark Mode Sun / Moon Switch -->
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Distance Unit</label>
-              <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Distance Unit">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Theme</span>
+              <button
+                type="button"
+                id="theme-toggle-btn"
+                role="switch"
+                aria-checked="false"
+                aria-label="Toggle Dark Mode"
+                onclick="toggleDraftDarkMode()"
+                class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+              >
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+                  <!-- Sun icon -->
+                  <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l-1.41 1.41"></path>
+                  </svg>
+                  <span id="theme-switch-label">Light</span>
+                </span>
+                <span id="theme-switch-track" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-slate-300 dark:bg-amber-500 transition-colors">
+                  <span id="theme-switch-thumb" class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white text-slate-900 shadow transform translate-x-0.5 dark:translate-x-4 transition-transform">
+                    <!-- Moon icon inside thumb when dark -->
+                    <svg id="theme-moon-icon" class="hidden w-2.5 h-2.5 text-slate-900" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Distance Unit -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Distance Unit</label>
+              <div class="grid grid-cols-2 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Distance Unit">
                 <button
                   type="button"
                   id="modal-unit-km-btn"
                   onclick="setSettingsDraftUnit('km')"
-                  class="py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+                  class="py-1 rounded-lg text-xs font-bold transition cursor-pointer"
                 >
                   KM
                 </button>
@@ -682,18 +700,19 @@
                   type="button"
                   id="modal-unit-mi-btn"
                   onclick="setSettingsDraftUnit('mi')"
-                  class="py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+                  class="py-1 rounded-lg text-xs font-bold transition cursor-pointer"
                 >
                   MI
                 </button>
               </div>
             </div>
 
+            <!-- Currency -->
             <div>
-              <label for="modal-currency-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Currency</label>
+              <label for="modal-currency-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Currency</label>
               <select
                 id="modal-currency-select"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 cursor-pointer"
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 cursor-pointer"
               >
                 <option value="RM">RM (MYR)</option>
                 <option value="$">$ (USD)</option>
@@ -706,21 +725,21 @@
           <!-- Dynamic Vehicles List -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                 Your Vehicles (Cars &amp; Motorbikes)
               </label>
               <div class="flex items-center gap-1.5">
                 <button
                   type="button"
                   onclick="addDraftVehicle('moto')"
-                  class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition cursor-pointer"
+                  class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 hover:bg-amber-200 dark:hover:bg-amber-500/30 text-amber-950 dark:text-amber-200 text-xs font-bold transition cursor-pointer"
                 >
                   + Motorbike
                 </button>
                 <button
                   type="button"
                   onclick="addDraftVehicle('car')"
-                  class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-950 text-xs font-bold transition cursor-pointer"
+                  class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-500/20 hover:bg-sky-200 dark:hover:bg-sky-500/30 text-sky-950 dark:text-sky-200 text-xs font-bold transition cursor-pointer"
                 >
                   + Car
                 </button>
@@ -730,20 +749,31 @@
             <div id="draft-vehicles-container" class="space-y-2.5"></div>
           </div>
 
-          <div class="pt-2 border-t border-slate-200 flex items-center justify-end gap-2">
+          <!-- Footer: Cancel, Reset Logs (triggers confirmation modal), Save Settings -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
-              onclick="closeVehicleSettingsModal()"
-              class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              onclick="openConfirmResetModal()"
+              class="px-3.5 py-2 rounded-xl border border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/15 hover:bg-red-100 dark:hover:bg-red-500/25 text-red-700 dark:text-red-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
             >
-              Cancel
+              Reset Logs
             </button>
-            <button
-              type="submit"
-              class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer"
-            >
-              Save Settings
-            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="closeVehicleSettingsModal()"
+                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer"
+              >
+                Save Settings
+              </button>
+            </div>
           </div>
         </form>
       </div>
@@ -751,50 +781,44 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 3: SAMPLE / RESET DATA MODAL
+       MODAL 3: DOUBLE-CONFIRMATION RESET LOGS MODAL
        ===================================================================== -->
   <div
-    id="reset-modal"
-    class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop"
+    id="confirm-reset-modal"
+    class="hidden fixed inset-0 z-[60] overflow-y-auto modal-backdrop"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="reset-modal-title"
+    aria-labelledby="confirm-reset-title"
   >
     <div class="min-h-screen px-4 py-6 flex items-center justify-center">
-      <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeResetModal()"></div>
-      <div class="relative bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-modal p-5 sm:p-6 modal-panel z-10">
-        <h2 id="reset-modal-title" class="text-lg font-bold text-slate-900">Manage Maintenance Data</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">
-          Load sample vehicle logs or clear all stored logs from your browser.
-        </p>
-
-        <div class="mt-4 space-y-2.5">
-          <button
-            type="button"
-            onclick="loadSampleData(true); closeResetModal();"
-            class="w-full text-left p-3.5 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/70 transition cursor-pointer"
-          >
-            <div class="font-bold text-sm text-amber-950">Restore Sample Garage Logs</div>
-            <div class="text-xs text-amber-800 mt-0.5">Replaces current entries with sample motorbike and car logs.</div>
-          </button>
-
-          <button
-            type="button"
-            onclick="clearAllLogs(); closeResetModal();"
-            class="w-full text-left p-3.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100/70 transition cursor-pointer"
-          >
-            <div class="font-bold text-sm text-red-900">Clear All Service Logs</div>
-            <div class="text-xs text-red-700 mt-0.5">Removes all entries from your browser storage.</div>
-          </button>
+      <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-[2px]" onclick="closeConfirmResetModal()"></div>
+      <div class="relative bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-red-200 dark:border-red-500/30 shadow-modal p-5 sm:p-6 modal-panel z-10">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 flex items-center justify-center shrink-0 font-extrabold">
+            !
+          </div>
+          <div>
+            <h2 id="confirm-reset-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Reset All Service Logs?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+              This will permanently delete all saved maintenance entries across your vehicles from this browser. Export a JSON backup first if you want to keep a copy.
+            </p>
+          </div>
         </div>
 
-        <div class="mt-5 flex justify-end">
+        <div class="mt-5 flex items-center justify-end gap-2">
           <button
             type="button"
-            onclick="closeResetModal()"
-            class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            onclick="closeConfirmResetModal()"
+            class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
           >
-            Close
+            Keep Logs
+          </button>
+          <button
+            type="button"
+            onclick="confirmClearAllLogs()"
+            class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Yes, Delete All Logs
           </button>
         </div>
       </div>
@@ -812,7 +836,8 @@
       LEGACY_SETTINGS_V3: 'motolog_settings_v3',
       LEGACY_SETTINGS_V2: 'motolog_settings_v2',
       LEGACY_SETTINGS_V1: 'motolog_settings_v1',
-      CUSTOM_ITEMS: 'motolog_custom_checklist_items_v1'
+      CUSTOM_ITEMS: 'motolog_custom_checklist_items_v1',
+      THEME: 'motolog_theme_v1'
     };
 
     const SHARED_CHECKLIST_ITEMS = [
@@ -845,6 +870,8 @@
       logs: [],
       customItems: [],
       activeVehicleId: 'moto',
+      darkMode: false,
+      draftDarkMode: false,
       draftSettingsUnit: 'km',
       draftVehicles: [],
       settings: {
@@ -866,75 +893,31 @@
       ];
     }
 
-    function getSampleLogs() {
-      return [
-        {
-          id: 'sample-moto-1',
-          vehicleId: 'moto',
-          date: '2026-11-28',
-          mileage: 14850,
-          price: 168.00,
-          shop: 'Klang Valley Moto Works',
-          notes: '10W-40 ester synthetic oil, chain lubed',
-          services: [
-            { name: 'Engine Oil Change', done: true },
-            { name: 'Oil Filter', done: true },
-            { name: 'Chain Clean & Lube', done: true },
-            { name: 'Tire Pressure / Replacement', done: true }
-          ]
-        },
-        {
-          id: 'sample-car-1',
-          vehicleId: 'car',
-          date: '2026-10-18',
-          mileage: 42600,
-          price: 385.00,
-          shop: 'AutoCare Hub',
-          notes: '5W-30 synthetic oil, cabin filter & alignment',
-          services: [
-            { name: 'Engine Oil Change', done: true },
-            { name: 'Oil Filter', done: true },
-            { name: 'Cabin Air Filter', done: true },
-            { name: 'Wheel Alignment & Balancing', done: true },
-            { name: 'Tire Rotation', done: true }
-          ]
-        },
-        {
-          id: 'sample-moto-2',
-          vehicleId: 'moto',
-          date: '2026-09-14',
-          mileage: 11900,
-          price: 245.50,
-          shop: 'Apex Twin Garage',
-          notes: 'Cleaned air filter & checked chain slack',
-          services: [
-            { name: 'Engine Oil Change', done: true },
-            { name: 'Air Filter', done: true },
-            { name: 'Chain Tension / Sprockets', done: true },
-            { name: 'Brake Pads', done: true }
-          ]
-        },
-        {
-          id: 'sample-car-2',
-          vehicleId: 'car',
-          date: '2026-05-12',
-          mileage: 32400,
-          price: 420.00,
-          shop: 'AutoCare Hub',
-          notes: 'Routine 32k service & wiper blades',
-          services: [
-            { name: 'Engine Oil Change', done: true },
-            { name: 'Oil Filter', done: true },
-            { name: 'Wiper Blades', done: true },
-            { name: 'Battery Check', done: true }
-          ]
-        }
-      ];
+    function applyThemeClass(isDark) {
+      document.documentElement.classList.toggle('dark', Boolean(isDark));
+    }
+
+    function syncThemeSwitchUI(isDark) {
+      const btn = document.getElementById('theme-toggle-btn');
+      const label = document.getElementById('theme-switch-label');
+      const moon = document.getElementById('theme-moon-icon');
+      if (!btn || !label || !moon) return;
+
+      btn.setAttribute('aria-checked', String(Boolean(isDark)));
+      label.textContent = isDark ? 'Dark' : 'Light';
+      moon.classList.toggle('hidden', !isDark);
+    }
+
+    function toggleDraftDarkMode() {
+      state.draftDarkMode = !state.draftDarkMode;
+      applyThemeClass(state.draftDarkMode);
+      syncThemeSwitchUI(state.draftDarkMode);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
         loadFromStorage();
+        applyThemeClass(state.darkMode);
         syncVehicleDropdown();
         syncSettingsUI();
         populateServiceFilterDropdown();
@@ -959,7 +942,6 @@
         });
       }
 
-      // Migrate object-shaped v2/v3 vehicles { moto: {...}, car: {...} }
       if (rawVehicles && typeof rawVehicles === 'object') {
         const list = [];
         if (rawVehicles.moto) {
@@ -987,6 +969,9 @@
     }
 
     function loadFromStorage() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      state.darkMode = savedTheme === 'dark';
+
       const savedSettingsRaw =
         localStorage.getItem(STORAGE_KEYS.SETTINGS) ||
         localStorage.getItem(STORAGE_KEYS.LEGACY_SETTINGS_V3) ||
@@ -1025,7 +1010,7 @@
         const parsedLogs = JSON.parse(savedLogsRaw);
         state.logs = Array.isArray(parsedLogs) ? normalizeLogs(parsedLogs, validIds) : [];
       } else {
-        state.logs = getSampleLogs();
+        state.logs = [];
         saveLogsToStorage();
       }
     }
@@ -1072,6 +1057,10 @@
         vehicles: state.settings.vehicles
       };
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(payload));
+    }
+
+    function saveThemeToStorage() {
+      localStorage.setItem(STORAGE_KEYS.THEME, state.darkMode ? 'dark' : 'light');
     }
 
     function saveCustomItemsToStorage() {
@@ -1281,30 +1270,30 @@
 
       if (!mileageInfo.hasData) {
         nextOilOdoEl.textContent = '—';
-        oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
+        oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
         oilMileageBadge.textContent = 'No data';
         oilMileageRemaining.textContent = `Every ${formatDistance(active.oilInterval)}`;
-        oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
+        oilMileageCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0';
       } else {
         nextOilOdoEl.textContent = formatDistance(mileageInfo.dueMileage);
         if (mileageInfo.remaining <= 0) {
-          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800 border border-red-200';
+          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-500/30';
           oilMileageBadge.textContent = 'Due Now';
-          oilMileageRemaining.className = 'text-[11px] font-semibold text-red-700';
+          oilMileageRemaining.className = 'text-[11px] font-semibold text-red-700 dark:text-red-400';
           oilMileageRemaining.textContent = `${formatDistance(Math.abs(mileageInfo.remaining))} over`;
-          oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 shadow-card flex flex-col justify-between transition min-w-0';
+          oilMileageCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 dark:border-red-500/60 shadow-card flex flex-col justify-between transition min-w-0';
         } else if (mileageInfo.remaining <= mileageInfo.interval * 0.15) {
-          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30';
           oilMileageBadge.textContent = 'Soon';
-          oilMileageRemaining.className = 'text-[11px] font-semibold text-amber-800';
+          oilMileageRemaining.className = 'text-[11px] font-semibold text-amber-800 dark:text-amber-300';
           oilMileageRemaining.textContent = `${formatDistance(mileageInfo.remaining)} left`;
-          oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 shadow-card flex flex-col justify-between transition min-w-0';
+          oilMileageCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 dark:border-amber-500/60 shadow-card flex flex-col justify-between transition min-w-0';
         } else {
-          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
+          oilMileageBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30';
           oilMileageBadge.textContent = 'On Track';
-          oilMileageRemaining.className = 'text-[11px] font-medium text-slate-600';
+          oilMileageRemaining.className = 'text-[11px] font-medium text-slate-600 dark:text-slate-400';
           oilMileageRemaining.textContent = `${formatDistance(mileageInfo.remaining)} left`;
-          oilMileageCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
+          oilMileageCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0';
         }
       }
 
@@ -1316,7 +1305,7 @@
         ? `Avg: ${formatMoney(avgCost)}`
         : 'Avg: ' + formatMoney(0);
 
-      // Card 3: Service Logs & Checklist Summary
+      // Card 3: Logs & Checklist Summary
       const completedItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.filter(s => s.done).length, 0);
       const totalItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.length, 0);
       document.getElementById('stat-log-count').textContent = String(scopedLogs.length);
@@ -1334,32 +1323,32 @@
 
       if (!timerInfo.hasData) {
         nextOilDateEl.textContent = '—';
-        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
+        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
         badgeEl.textContent = 'No oil log';
         remainingEl.textContent = `${active.oilTimerMonths} mo timer`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
+        oilCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0';
         return;
       }
 
       nextOilDateEl.textContent = formatDateObjectShort(timerInfo.dueDate);
       if (timerInfo.daysRemaining < 0) {
-        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800 border border-red-200';
+        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-500/30';
         badgeEl.textContent = 'Due Now';
-        remainingEl.className = 'text-[11px] font-semibold text-red-700';
+        remainingEl.className = 'text-[11px] font-semibold text-red-700 dark:text-red-400';
         remainingEl.textContent = `${Math.abs(timerInfo.daysRemaining)}d overdue`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 shadow-card flex flex-col justify-between transition min-w-0';
+        oilCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 dark:border-red-500/60 shadow-card flex flex-col justify-between transition min-w-0';
       } else if (timerInfo.daysRemaining <= 14) {
-        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30';
         badgeEl.textContent = 'Soon';
-        remainingEl.className = 'text-[11px] font-semibold text-amber-800';
+        remainingEl.className = 'text-[11px] font-semibold text-amber-800 dark:text-amber-300';
         remainingEl.textContent = `${timerInfo.daysRemaining}d left`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 shadow-card flex flex-col justify-between transition min-w-0';
+        oilCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 dark:border-amber-500/60 shadow-card flex flex-col justify-between transition min-w-0';
       } else {
-        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30';
         badgeEl.textContent = 'On Track';
-        remainingEl.className = 'text-[11px] font-medium text-slate-600';
+        remainingEl.className = 'text-[11px] font-medium text-slate-600 dark:text-slate-400';
         remainingEl.textContent = `${timerInfo.daysRemaining}d left`;
-        oilCard.className = 'bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between transition min-w-0';
+        oilCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0';
       }
     }
 
@@ -1432,7 +1421,7 @@
           case 'price_desc':
             return b.price - a.price || b.date.localeCompare(a.date);
           case 'price_asc':
-            return a.price - b.price || b.date.localeCompare(a.date);
+            return a.price - b.price || b.date.localeCompare(b.date);
           case 'date_desc':
           default:
             return b.date.localeCompare(a.date) || b.mileage - a.mileage;
@@ -1450,8 +1439,8 @@
       return log.services.map((srv, srvIndex) => {
         const checkedAttr = srv.done ? 'checked' : '';
         const chipStyle = srv.done
-          ? 'bg-amber-50 text-slate-900 border-amber-300/90'
-          : 'bg-slate-100 text-slate-500 border-slate-200 line-through decoration-slate-400';
+          ? 'bg-amber-50 dark:bg-amber-500/15 text-slate-900 dark:text-amber-100 border-amber-300/90 dark:border-amber-500/35'
+          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 line-through decoration-slate-400';
 
         return `
           <label
@@ -1520,37 +1509,37 @@
         const checklistHTML = buildChecklistHTML(log);
 
         const metaDetails = [
-          log.shop ? `<span class="font-semibold text-slate-700">${escapeHTML(log.shop)}</span>` : '',
-          log.notes ? `<span class="text-slate-500">${escapeHTML(log.notes)}</span>` : ''
+          log.shop ? `<span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHTML(log.shop)}</span>` : '',
+          log.notes ? `<span class="text-slate-500 dark:text-slate-400">${escapeHTML(log.notes)}</span>` : ''
         ].filter(Boolean).join(' · ');
 
         const card = document.createElement('div');
-        card.className = 'p-4 space-y-3 hover:bg-slate-50/70 transition';
+        card.className = 'p-4 space-y-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition';
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="font-bold text-slate-900 text-sm">${escapeHTML(formatDisplayDate(log.date))}</div>
+              <div class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(formatDisplayDate(log.date))}</div>
               <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-900 text-amber-400 font-bold text-xs">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-amber-400 font-bold text-xs border border-slate-700/60">
                   ${escapeHTML(formatDistance(log.mileage))}
                 </span>
-                ${totalCount > 0 ? `<span class="text-[11px] font-semibold text-slate-500">${doneCount}/${totalCount} checked</span>` : ''}
+                ${totalCount > 0 ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${doneCount}/${totalCount} checked</span>` : ''}
               </div>
             </div>
             <div class="text-right shrink-0">
-              <div class="font-extrabold text-slate-900 text-sm">${escapeHTML(formatMoney(log.price))}</div>
+              <div class="font-extrabold text-slate-900 dark:text-white text-sm">${escapeHTML(formatMoney(log.price))}</div>
               <div class="mt-1.5 inline-flex items-center gap-1">
                 <button
                   type="button"
                   onclick="openEntryModal('${escapeHTML(log.id)}')"
-                  class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-amber-50 hover:border-amber-300 transition cursor-pointer"
+                  class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-amber-50 hover:border-amber-300 transition cursor-pointer"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onclick="deleteEntry('${escapeHTML(log.id)}')"
-                  class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-red-600 text-xs font-semibold hover:bg-red-50 hover:border-red-300 transition cursor-pointer"
+                  class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-50 hover:border-red-300 transition cursor-pointer"
                 >
                   Delete
                 </button>
@@ -1567,14 +1556,14 @@
         mobileList.appendChild(card);
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/90 transition align-top group';
+        tr.className = 'hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition align-top group';
         tr.innerHTML = `
           <td class="py-4 px-4 whitespace-nowrap">
-            <div class="font-semibold text-slate-900">${escapeHTML(formatDisplayDate(log.date))}</div>
+            <div class="font-semibold text-slate-900 dark:text-white">${escapeHTML(formatDisplayDate(log.date))}</div>
             <div class="text-xs text-slate-400 font-mono mt-0.5">${escapeHTML(log.date)}</div>
           </td>
           <td class="py-4 px-4 whitespace-nowrap">
-            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 font-bold text-xs tracking-wide">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-amber-400 font-bold text-xs tracking-wide border border-slate-700/60">
               ${escapeHTML(formatDistance(log.mileage))}
             </span>
           </td>
@@ -1584,18 +1573,18 @@
             </div>
             <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="space-x-1">${metaDetails}</div>
-              ${totalCount > 0 ? `<span class="text-[11px] font-semibold text-slate-500 shrink-0">${doneCount}/${totalCount} checked</span>` : ''}
+              ${totalCount > 0 ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">${doneCount}/${totalCount} checked</span>` : ''}
             </div>
           </td>
           <td class="py-4 px-4 whitespace-nowrap text-right">
-            <span class="font-bold text-slate-900 text-sm">${escapeHTML(formatMoney(log.price))}</span>
+            <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(formatMoney(log.price))}</span>
           </td>
           <td class="py-4 px-4 whitespace-nowrap text-center">
             <div class="inline-flex items-center justify-center gap-1.5">
               <button
                 type="button"
                 onclick="openEntryModal('${escapeHTML(log.id)}')"
-                class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-slate-700 hover:text-amber-900 transition cursor-pointer"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-amber-50 hover:border-amber-300 text-slate-700 dark:text-slate-200 hover:text-amber-900 transition cursor-pointer"
                 title="Edit entry"
                 aria-label="Edit entry"
               >
@@ -1607,7 +1596,7 @@
               <button
                 type="button"
                 onclick="deleteEntry('${escapeHTML(log.id)}')"
-                class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-red-50 hover:border-red-300 text-slate-600 hover:text-red-700 transition cursor-pointer"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-red-50 hover:border-red-300 text-slate-600 dark:text-red-400 hover:text-red-700 transition cursor-pointer"
                 title="Delete entry"
                 aria-label="Delete entry"
               >
@@ -1739,8 +1728,8 @@
         const label = document.createElement('label');
         label.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm cursor-pointer transition ${
           isChecked
-            ? 'bg-amber-50 border-amber-400 text-slate-950 font-semibold'
-            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+            ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-400 dark:border-amber-500/50 text-slate-950 dark:text-amber-100 font-semibold'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
         }`;
 
         const leftPart = document.createElement('div');
@@ -1769,7 +1758,7 @@
 
         if (isCustom) {
           const customTag = document.createElement('span');
-          customTag.className = 'text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0';
+          customTag.className = 'text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0';
           customTag.textContent = 'Custom';
           label.appendChild(customTag);
         }
@@ -1905,7 +1894,7 @@
       showNotification(`Removed ${vehicle.name} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
-    // Settings Popup Modal Handlers (Multiple Vehicles)
+    // Settings Popup Modal Handlers
     function setSettingsDraftUnit(unit) {
       if (unit !== 'km' && unit !== 'mi') return;
       state.draftSettingsUnit = unit;
@@ -1916,11 +1905,11 @@
       const kmBtn = document.getElementById('modal-unit-km-btn');
       const miBtn = document.getElementById('modal-unit-mi-btn');
       if (state.draftSettingsUnit === 'km') {
-        kmBtn.className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
-        miBtn.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        kmBtn.className = 'py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+        miBtn.className = 'py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
       } else {
-        miBtn.className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
-        kmBtn.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        miBtn.className = 'py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+        kmBtn.className = 'py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
       }
       document.querySelectorAll('.settings-unit-text').forEach(el => {
         el.textContent = state.draftSettingsUnit;
@@ -1933,8 +1922,8 @@
 
       state.draftVehicles.forEach((v, idx) => {
         const cardStyle = v.type === 'car'
-          ? 'bg-sky-50/60 border-sky-200'
-          : 'bg-amber-50/60 border-amber-200';
+          ? 'bg-sky-50/70 dark:bg-sky-500/10 border-sky-200 dark:border-sky-500/30'
+          : 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30';
 
         const row = document.createElement('div');
         row.className = `p-3 rounded-xl border ${cardStyle} space-y-2.5`;
@@ -1943,18 +1932,18 @@
             <div class="flex items-center gap-2">
               <select
                 onchange="updateDraftVehicle(${idx}, 'type', this.value)"
-                class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900 cursor-pointer"
+                class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white cursor-pointer"
               >
                 <option value="moto" ${v.type === 'moto' ? 'selected' : ''}>Motorbike</option>
                 <option value="car" ${v.type === 'car' ? 'selected' : ''}>Car</option>
               </select>
-              <span class="text-[11px] font-semibold text-slate-500">Vehicle #${idx + 1}</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Vehicle #${idx + 1}</span>
             </div>
             ${state.draftVehicles.length > 1 ? `
               <button
                 type="button"
                 onclick="removeDraftVehicle(${idx})"
-                class="px-2 py-1 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition cursor-pointer"
+                class="px-2 py-1 rounded-lg border border-red-200 dark:border-red-500/30 bg-white dark:bg-slate-800 hover:bg-red-50 text-red-600 dark:text-red-400 text-xs font-semibold transition cursor-pointer"
               >
                 Remove
               </button>
@@ -1962,17 +1951,17 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Display Name</label>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">Display Name</label>
               <input
                 type="text"
                 value="${escapeHTML(v.name)}"
                 oninput="updateDraftVehicle(${idx}, 'name', this.value)"
                 required
-                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-700 mb-1">
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Oil Interval (<span class="settings-unit-text">${escapeHTML(state.draftSettingsUnit)}</span>)
               </label>
               <input
@@ -1983,11 +1972,11 @@
                 max="100000"
                 step="100"
                 required
-                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Oil Timer (Months)</label>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">Oil Timer (Months)</label>
               <input
                 type="number"
                 value="${escapeHTML(v.oilTimerMonths)}"
@@ -1996,7 +1985,7 @@
                 max="36"
                 step="1"
                 required
-                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -2044,10 +2033,12 @@
 
     function openVehicleSettingsModal() {
       document.getElementById('settings-error-box').classList.add('hidden');
+      state.draftDarkMode = state.darkMode;
       state.draftSettingsUnit = state.settings.unit;
       state.draftVehicles = state.settings.vehicles.map(v => ({ ...v }));
       document.getElementById('modal-currency-select').value = state.settings.currency;
 
+      syncThemeSwitchUI(state.draftDarkMode);
       syncSettingsDraftUnitButtons();
       renderDraftVehiclesList();
 
@@ -2056,6 +2047,8 @@
     }
 
     function closeVehicleSettingsModal() {
+      // Restore applied theme if user cancelled without saving
+      applyThemeClass(state.darkMode);
       document.getElementById('vehicle-settings-modal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
     }
@@ -2095,6 +2088,10 @@
         v.oilTimerMonths = Math.round(v.oilTimerMonths);
       }
 
+      state.darkMode = state.draftDarkMode;
+      saveThemeToStorage();
+      applyThemeClass(state.darkMode);
+
       state.settings.unit = state.draftSettingsUnit;
       state.settings.currency = ['RM', '$', '€', '£'].includes(currency) ? currency : 'RM';
       state.settings.vehicles = cleaned;
@@ -2106,34 +2103,28 @@
       saveSettingsToStorage();
       syncVehicleDropdown();
       syncSettingsUI();
-      closeVehicleSettingsModal();
-      renderAll();
-      showNotification('Saved garage settings.', 'success');
-    }
-
-    function openResetModal() {
-      document.getElementById('reset-modal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('vehicle-settings-modal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-    }
-
-    function loadSampleData(showToast = false) {
-      const validIds = new Set(state.settings.vehicles.map(v => v.id));
-      state.logs = normalizeLogs(getSampleLogs(), validIds);
-      saveLogsToStorage();
       renderAll();
-      if (showToast) {
-        showNotification('Sample garage maintenance logs restored.', 'success');
-      }
+      showNotification('Saved settings.', 'success');
     }
 
-    function clearAllLogs() {
+    // Two-step Reset Confirmation Modal Handlers
+    function openConfirmResetModal() {
+      document.getElementById('confirm-reset-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmResetModal() {
+      document.getElementById('confirm-reset-modal').classList.add('hidden');
+    }
+
+    function confirmClearAllLogs() {
       state.logs = [];
       saveLogsToStorage();
+      closeConfirmResetModal();
+      document.getElementById('vehicle-settings-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      applyThemeClass(state.darkMode);
       renderAll();
       showNotification('All maintenance logs have been cleared.', 'info');
     }
@@ -2144,6 +2135,7 @@
           app: 'MotoLog',
           version: 4,
           exportedAt: new Date().toISOString(),
+          theme: state.darkMode ? 'dark' : 'light',
           settings: {
             unit: state.settings.unit,
             currency: state.settings.currency,
@@ -2200,6 +2192,12 @@
         if (!rawLogs) {
           showNotification('Invalid JSON backup: no maintenance logs array found.', 'error');
           return;
+        }
+
+        if (parsed?.theme === 'dark' || parsed?.theme === 'light') {
+          state.darkMode = parsed.theme === 'dark';
+          saveThemeToStorage();
+          applyThemeClass(state.darkMode);
         }
 
         if (parsed?.settings && typeof parsed.settings === 'object') {
@@ -2306,10 +2304,10 @@
       const text = document.getElementById('notification-text');
 
       if (type === 'success') {
-        inner.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium shadow-sm';
+        inner.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-medium shadow-sm';
         icon.innerHTML = '✓';
       } else if (type === 'error') {
-        inner.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border bg-red-50 border-red-200 text-red-900 text-xs sm:text-sm font-medium shadow-sm';
+        inner.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border bg-red-50 dark:bg-red-500/15 border-red-200 dark:border-red-500/30 text-red-900 dark:text-red-200 text-xs sm:text-sm font-medium shadow-sm';
         icon.innerHTML = '!';
       } else {
         inner.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border bg-slate-900 border-slate-700 text-slate-100 text-xs sm:text-sm font-medium shadow-sm';
@@ -2331,9 +2329,12 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (!document.getElementById('confirm-reset-modal').classList.contains('hidden')) {
+          closeConfirmResetModal();
+          return;
+        }
         closeEntryModal();
         closeVehicleSettingsModal();
-        closeResetModal();
       }
     });
   </script>

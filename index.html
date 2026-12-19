@@ -22,7 +22,7 @@
           },
           boxShadow: {
             'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
-            'modal': '0 25px 50px -12px rgba(9, 13, 22, 0.45)',
+            'modal': '0 25px 50px -12px rgba(0, 0, 0, 0.72)',
           }
         }
       }
@@ -39,17 +39,97 @@
       border-radius: 9999px;
     }
     .dark ::-webkit-scrollbar-track {
-      background: #0f172a;
+      background: #0a0a0a;
     }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
     }
     .dark ::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #333333;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #525252;
+    }
+
+    /* Neutral black & charcoal-grey dark mode with canary-yellow accents */
+    .dark body {
+      background-color: #050505;
+      color: #f4f4f5;
+      selection-background-color: rgba(250, 204, 21, 0.22);
+    }
+    .dark header {
+      background-color: #0a0a0a;
+      border-color: #262626;
+    }
+    .dark footer {
+      background-color: #0c0c0c;
+      border-color: #262626;
+    }
+    .dark .bg-white.dark\:bg-slate-900 {
+      background-image: linear-gradient(180deg, #161616 0%, #101010 100%);
+      background-color: #121212;
+      border-color: #262626;
+    }
+    .dark .bg-slate-900.dark\:bg-slate-950,
+    .dark .bg-slate-950 {
+      background-color: #0a0a0a;
+    }
+    .dark .bg-slate-800,
+    .dark .dark\:bg-slate-800,
+    .dark .dark\:bg-slate-800\/70,
+    .dark .dark\:bg-slate-800\/80,
+    .dark .dark\:bg-slate-800\/50 {
+      background-color: #1c1c1c;
+    }
+    .dark .bg-slate-700,
+    .dark .dark\:bg-slate-700 {
+      background-color: #262626;
+    }
+    .dark .border-slate-800,
+    .dark .dark\:border-slate-800,
+    .dark .border-slate-700,
+    .dark .dark\:border-slate-700 {
+      border-color: #262626;
+    }
+    .dark .text-amber-300,
+    .dark .text-amber-400,
+    .dark .dark\:text-amber-400,
+    .dark .dark\:text-amber-300,
+    .dark .dark\:text-amber-200 {
+      color: #fde047;
+    }
+    .dark .border-amber-400,
+    .dark .border-amber-500,
+    .dark .dark\:border-amber-500\/40,
+    .dark .dark\:border-amber-500\/50,
+    .dark .dark\:border-amber-500\/60 {
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    .dark .bg-amber-500,
+    .dark .dark\:bg-amber-500 {
+      background-color: #facc15;
+      color: #0a0a0a;
+    }
+    .dark .from-amber-500.to-orange-600 {
+      --tw-gradient-from: #fde047;
+      --tw-gradient-to: #eab308;
+      color: #0a0a0a;
+    }
+    .dark .hover\:from-amber-400.hover\:to-orange-500:hover {
+      --tw-gradient-from: #fef08a;
+      --tw-gradient-to: #facc15;
+    }
+    .dark .dark\:bg-amber-500\/15,
+    .dark .dark\:bg-amber-500\/20 {
+      background-color: rgba(250, 204, 21, 0.14);
+    }
+    .dark .focus\:border-amber-400:focus,
+    .dark .focus\:border-amber-500:focus {
+      border-color: #facc15;
     }
 
     .modal-backdrop {
@@ -79,7 +159,7 @@
           <img
             src="./apple-touch-icon.png?v=2"
             alt="MotoLog logo"
-            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-lg shadow-orange-600/25 shrink-0"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-lg shadow-yellow-400/15 shrink-0"
           />
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
@@ -92,20 +172,21 @@
           </div>
         </div>
 
-        <!-- Header Actions: Data Popup + Gear Settings Popup -->
+        <!-- Header Actions: Data Popup (icon-only on phone) + Gear Settings Popup -->
         <div class="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onclick="openDataModal()"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
+            class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
             title="Schedule, Import/Export JSON, Export CSV"
+            aria-label="Open Data and Schedules"
           >
             <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
               <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
               <path d="M3 12A9 3 0 0 0 21 12"></path>
             </svg>
-            <span>Data</span>
+            <span class="hidden sm:inline ml-1.5">Data</span>
           </button>
 
           <button
@@ -276,7 +357,7 @@
             <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Roadtax</p>
             <p id="stat-roadtax-countdown" class="text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight truncate">—</p>
           </div>
-          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-yellow-300 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
               <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -396,7 +477,7 @@
   </footer>
 
   <!-- =====================================================================
-       MODAL: DATA POPUP (Schedule, Import JSON, Export JSON, Export CSV)
+       MODAL: DATA POPUP (Schedule + Template, Import JSON, Export JSON, Export CSV)
        ===================================================================== -->
   <div
     id="data-modal"
@@ -406,7 +487,7 @@
     aria-labelledby="data-modal-title"
   >
     <div class="min-h-screen px-4 py-6 flex items-center justify-center">
-      <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeDataModal()"></div>
+      <div class="fixed inset-0 bg-black/70 backdrop-blur-[2px]" onclick="closeDataModal()"></div>
       <div class="relative bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
         <div class="bg-slate-900 dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
           <div>
@@ -426,14 +507,24 @@
         </div>
 
         <div class="p-5 space-y-2.5">
-          <button
-            type="button"
-            onclick="closeDataModal(); openScheduleImporterModal();"
-            class="w-full text-left p-3.5 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 hover:bg-amber-100/80 dark:hover:bg-amber-500/25 transition cursor-pointer"
-          >
-            <div class="font-bold text-sm text-amber-950 dark:text-amber-200">Schedule Importer</div>
-            <div class="text-xs text-amber-800 dark:text-amber-300/80 mt-0.5">Paste or upload motolog-schedule-v1 JSON for the active vehicle.</div>
-          </button>
+          <div class="flex items-stretch gap-2 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 p-1.5">
+            <button
+              type="button"
+              onclick="closeDataModal(); openScheduleImporterModal();"
+              class="flex-1 min-w-0 text-left px-2.5 py-2 rounded-lg hover:bg-amber-100/80 dark:hover:bg-amber-500/20 transition cursor-pointer"
+            >
+              <div class="font-bold text-sm text-amber-950 dark:text-amber-200">Schedule Importer</div>
+              <div class="text-xs text-amber-800 dark:text-amber-300/80 mt-0.5">Paste or upload motolog-schedule-v1 JSON.</div>
+            </button>
+            <button
+              type="button"
+              onclick="downloadScheduleTemplate()"
+              class="px-3 py-2 rounded-lg border border-amber-400/60 bg-white dark:bg-neutral-900 hover:bg-amber-100 dark:hover:bg-neutral-800 text-amber-950 dark:text-yellow-300 text-xs font-bold transition cursor-pointer shrink-0 flex items-center"
+              title="Download standard motolog-schedule-v1 template JSON"
+            >
+              Template
+            </button>
+          </div>
 
           <button
             type="button"
@@ -451,7 +542,7 @@
               class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-left transition cursor-pointer"
             >
               <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Export JSON</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Full backup file</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Logs + schedules backup</div>
             </button>
 
             <button
@@ -479,7 +570,7 @@
     aria-labelledby="schedule-modal-title"
   >
     <div class="min-h-screen px-3 sm:px-4 py-4 sm:py-6 flex items-end sm:items-center justify-center">
-      <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeScheduleImporterModal()"></div>
+      <div class="fixed inset-0 bg-black/70 backdrop-blur-[2px]" onclick="closeScheduleImporterModal()"></div>
 
       <div class="relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
         <div class="bg-slate-900 dark:bg-slate-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
@@ -509,6 +600,13 @@
             <div class="flex items-center gap-2">
               <button
                 type="button"
+                onclick="downloadScheduleTemplate()"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+              >
+                Template
+              </button>
+              <button
+                type="button"
                 onclick="triggerScheduleFileInput()"
                 class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
               >
@@ -535,7 +633,7 @@
             id="schedule-json-textarea"
             rows="9"
             placeholder='{"schema":"motolog-schedule-v1","unit":"km","vehicleType":"car","vehicleName":"Proton S70","items":[...]}'
-            class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+            class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-neutral-950 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
           ></textarea>
 
           <div id="schedule-preview-box" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-3 space-y-2">
@@ -584,7 +682,7 @@
     aria-labelledby="entry-modal-title"
   >
     <div class="min-h-screen px-3 sm:px-4 py-4 sm:py-6 flex items-end sm:items-center justify-center">
-      <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeEntryModal()"></div>
+      <div class="fixed inset-0 bg-black/70 backdrop-blur-[2px]" onclick="closeEntryModal()"></div>
 
       <div class="relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
         <div class="bg-slate-900 dark:bg-slate-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
@@ -748,7 +846,7 @@
             </button>
             <button
               type="submit"
-              class="px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-orange-600/20 transition cursor-pointer"
+              class="px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-yellow-400/15 transition cursor-pointer"
             >
               Save Log
             </button>
@@ -769,7 +867,7 @@
     aria-labelledby="vehicle-settings-title"
   >
     <div class="min-h-screen px-4 py-6 flex items-center justify-center">
-      <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeVehicleSettingsModal()"></div>
+      <div class="fixed inset-0 bg-black/70 backdrop-blur-[2px]" onclick="closeVehicleSettingsModal()"></div>
       <div class="relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
         <div class="bg-slate-900 dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
           <div>
@@ -914,7 +1012,7 @@
     aria-labelledby="confirm-reset-title"
   >
     <div class="min-h-screen px-4 py-6 flex items-center justify-center">
-      <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-[2px]" onclick="closeConfirmResetModal()"></div>
+      <div class="fixed inset-0 bg-black/75 backdrop-blur-[2px]" onclick="closeConfirmResetModal()"></div>
       <div class="relative bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-red-200 dark:border-red-500/30 shadow-modal p-5 sm:p-6 modal-panel z-10">
         <div class="flex items-start gap-3">
           <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 flex items-center justify-center shrink-0 font-extrabold">
@@ -1161,6 +1259,52 @@
         vehicleName,
         items
       };
+    }
+
+    function buildScheduleTemplateForActiveVehicle() {
+      const active = getActiveVehicle();
+      const items = getChecklistItemsForVehicleType(active.type)
+        .filter(name => !isOilOrFilterItem(name))
+        .map((name, idx) => ({
+          id: `item-${idx + 1}`,
+          item: name,
+          action: 'I',
+          mileageInterval: null,
+          monthsInterval: null,
+          notes: ''
+        }));
+
+      return {
+        schema: 'motolog-schedule-v1',
+        unit: state.settings.unit,
+        vehicleType: active.type,
+        vehicleName: active.name,
+        items
+      };
+    }
+
+    function downloadScheduleTemplate() {
+      try {
+        const active = getActiveVehicle();
+        const template = buildScheduleTemplateForActiveVehicle();
+        const jsonContent = JSON.stringify(template, null, 2);
+        const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        const slug = active.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'vehicle';
+        link.setAttribute('href', url);
+        link.setAttribute('download', `motolog-schedule-template-${slug}.json`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showNotification(`Downloaded schedule template for ${active.name}.`, 'success');
+      } catch (err) {
+        console.error('Template download error:', err);
+        showNotification('Could not download schedule template.', 'error');
+      }
     }
 
     function loadFromStorage() {
@@ -1490,9 +1634,9 @@
       const code = ['R', 'I', 'C', 'L'].includes(action) ? action : 'I';
       const styles = {
         R: 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border-amber-300/80 dark:border-amber-500/35',
-        I: 'bg-sky-100 dark:bg-sky-500/20 text-sky-900 dark:text-sky-300 border-sky-300/80 dark:border-sky-500/35',
+        I: 'bg-sky-100 dark:bg-neutral-800 text-sky-900 dark:text-neutral-200 border-sky-300/80 dark:border-neutral-600',
         C: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border-emerald-300/80 dark:border-emerald-500/35',
-        L: 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-600'
+        L: 'bg-slate-200 dark:bg-neutral-700 text-slate-800 dark:text-neutral-200 border-slate-300 dark:border-neutral-600'
       };
       return `<span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-extrabold border mr-1.5 align-middle ${styles[code]}">${code}</span>`;
     }
@@ -1543,7 +1687,6 @@
         .join('');
     }
 
-    // Data Modal Handlers
     function openDataModal() {
       document.getElementById('data-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -1554,7 +1697,6 @@
       document.body.classList.remove('overflow-hidden');
     }
 
-    // Schedule Importer Modal Handlers
     function openScheduleImporterModal() {
       const active = getActiveVehicle();
       document.getElementById('schedule-error-box').classList.add('hidden');
@@ -1764,7 +1906,6 @@
         ? `Avg: ${formatMoney(avgCost)}`
         : 'Avg: ' + formatMoney(0);
 
-      // Card 3: Roadtax (1-Year Countdown + Exact Due Date)
       const roadtaxCard = document.getElementById('roadtax-card');
       const roadtaxCountdownEl = document.getElementById('stat-roadtax-countdown');
       const roadtaxDueDateEl = document.getElementById('stat-roadtax-due-date');
@@ -2376,7 +2517,6 @@
       showNotification(`Removed ${vehicle.name} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
-    // Settings Popup Modal Handlers
     function setSettingsDraftUnit(unit) {
       if (unit !== 'km' && unit !== 'mi') return;
       state.draftSettingsUnit = unit;
@@ -2404,8 +2544,8 @@
 
       state.draftVehicles.forEach((v, idx) => {
         const cardStyle = v.type === 'car'
-          ? 'bg-sky-50/70 dark:bg-sky-500/10 border-sky-200 dark:border-sky-500/30'
-          : 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30';
+          ? 'bg-sky-50/70 dark:bg-neutral-900/90 border-sky-200 dark:border-neutral-700'
+          : 'bg-amber-50/70 dark:bg-neutral-900/90 border-amber-200 dark:border-yellow-400/35';
 
         const row = document.createElement('div');
         row.className = `p-3 rounded-xl border ${cardStyle} space-y-2.5`;
@@ -2639,7 +2779,7 @@
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        showNotification(`Exported ${state.logs.length} maintenance log(s) to JSON backup.`, 'success');
+        showNotification(`Exported ${state.logs.length} maintenance log(s) + schedules to JSON backup.`, 'success');
       } catch (err) {
         console.error('Export JSON error:', err);
         showNotification('Could not export JSON backup.', 'error');

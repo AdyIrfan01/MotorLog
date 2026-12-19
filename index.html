@@ -242,24 +242,22 @@
       </div>
     </section>
 
-    <!-- 1b. Upcoming Due Items (From Imported motolog-schedule-v1) -->
-    <section aria-label="Upcoming Scheduled Items" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card space-y-3 min-w-0">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div>
-          <h2 id="upcoming-heading" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Upcoming Due Items</h2>
-          <p id="upcoming-subtitle" class="text-xs text-slate-500 dark:text-slate-400">
-            Import a <code class="font-mono text-amber-700 dark:text-amber-300">motolog-schedule-v1</code> JSON to forecast upcoming items.
-          </p>
+    <!-- 1b. Compact 10k Milestone Checklist (±800 km buffer, oil & filter excluded) -->
+    <section aria-label="10k Milestone Checklist" class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3.5 border border-slate-200/90 dark:border-slate-800 shadow-card min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-baseline gap-2 min-w-0">
+          <h2 id="milestone-heading" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">10,000 km</h2>
+          <span id="milestone-context" class="text-[11px] text-slate-400 truncate"></span>
         </div>
         <button
           type="button"
           onclick="openScheduleImporterModal()"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-bold transition cursor-pointer self-start sm:self-auto"
+          class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline shrink-0 cursor-pointer"
         >
-          <span>Import Schedule</span>
+          Schedule
         </button>
       </div>
-      <div id="upcoming-due-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      <ul id="milestone-items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-4"></ul>
     </section>
 
     <!-- 2. Search, Filter, Sort & Data Toolbar -->
@@ -887,7 +885,7 @@
             <button
               type="button"
               onclick="openConfirmResetModal()"
-              class="px-3.5 py-2 rounded-xl border border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/15 hover:bg-red-100 dark:hover:bg-red-500/25 text-red-700 dark:text-red-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              class="px-3.5 py-2 rounded-xl border border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/15 hover:bg-red-100 text-red-700 dark:text-red-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
             >
               Reset Logs
             </button>
@@ -974,35 +972,40 @@
       THEME: 'motolog_theme_v1'
     };
 
+    const MILESTONE_STEP_KM = 10000;
+    const MILESTONE_BUFFER_KM = 800;
+
     const SHARED_CHECKLIST_ITEMS = [
-      'Engine Oil Change',
+      'Engine Oil',
       'Oil Filter',
-      'Air Filter',
-      'Spark Plug(s)',
-      'Brake Pads',
+      'Engine Air Filter',
+      'Cabin Air Filter',
+      'Spark Plugs',
+      'Front Brake Pads',
+      'Rear Brake Pads',
       'Brake Fluid',
-      'Coolant Flush',
-      'Battery Check',
-      'Tire Pressure / Replacement'
+      'Engine Coolant',
+      '12V Battery & Terminals',
+      'Tires (Tread & Sidewall)'
     ];
 
     const MOTO_SPECIFIC_ITEMS = [
       'Chain Clean & Lube',
-      'Chain Tension / Sprockets',
-      'Valve Clearance Check',
-      'Suspension / Fork Service'
+      'Drive Chain & Sprockets (Moto)',
+      'Wet Clutch / Gear Oil',
+      'Valve Clearance',
+      'Fork Oil / Seals & Shock Absorbers'
     ];
 
     const CAR_SPECIFIC_ITEMS = [
-      'Cabin Air Filter',
-      'Tire Rotation',
-      'Wheel Alignment & Balancing',
-      'Wiper Blades'
+      'Tire Rotation & Wheel Alignment',
+      'Wiper Blades',
+      'Timing Belt / Chain Tensioner'
     ];
 
     let state = {
       logs: [],
-      schedules: {}, // { [vehicleId]: { unit, vehicleType, vehicleName, items: [...] } }
+      schedules: {},
       customItems: [],
       activeVehicleId: 'moto',
       darkMode: false,
@@ -1013,8 +1016,8 @@
         unit: 'km',
         currency: 'RM',
         vehicles: [
-          { id: 'moto', type: 'moto', name: 'Motorbike', oilInterval: 3000, oilTimerMonths: 3 },
-          { id: 'car', type: 'car', name: 'Car', oilInterval: 10000, oilTimerMonths: 6 }
+          { id: 'moto', type: 'moto', name: 'Ninja500', oilInterval: 4500, oilTimerMonths: 3 },
+          { id: 'car', type: 'car', name: 'S70', oilInterval: 10000, oilTimerMonths: 6 }
         ]
       },
       editingId: null,
@@ -1023,8 +1026,8 @@
 
     function getDefaultVehicles() {
       return [
-        { id: 'moto', type: 'moto', name: 'Motorbike', oilInterval: 3000, oilTimerMonths: 3 },
-        { id: 'car', type: 'car', name: 'Car', oilInterval: 10000, oilTimerMonths: 6 }
+        { id: 'moto', type: 'moto', name: 'Ninja500', oilInterval: 4500, oilTimerMonths: 3 },
+        { id: 'car', type: 'car', name: 'S70', oilInterval: 10000, oilTimerMonths: 6 }
       ];
     }
 
@@ -1277,6 +1280,11 @@
       return getVehicleById(state.activeVehicleId);
     }
 
+    function isOilOrFilterItem(name) {
+      const lower = String(name || '').toLowerCase();
+      return lower === 'engine oil' || lower === 'engine oil change' || lower === 'oil filter';
+    }
+
     function getChecklistItemsForVehicleType(type = 'moto') {
       const base = type === 'car'
         ? [...SHARED_CHECKLIST_ITEMS, ...CAR_SPECIFIC_ITEMS]
@@ -1415,7 +1423,7 @@
     function renderAll() {
       populateServiceFilterDropdown();
       renderSummaryCards();
-      renderUpcomingDueItems();
+      renderMilestoneChecklist();
       renderTable();
     }
 
@@ -1423,28 +1431,6 @@
       const vLogs = allLogs.filter(l => l.vehicleId === vehicleId);
       if (vLogs.length === 0) return null;
       return [...vLogs].sort((a, b) => {
-        const cmpMileage = b.mileage - a.mileage;
-        if (cmpMileage !== 0) return cmpMileage;
-        return b.date.localeCompare(a.date);
-      })[0];
-    }
-
-    function findLastDoneLogForItem(vehicleId, itemName, allLogs) {
-      const target = itemName.toLowerCase();
-      const tokens = target.split(/[^a-z0-9]+/).filter(t => t.length >= 4);
-      const vLogs = allLogs.filter(l => l.vehicleId === vehicleId);
-
-      const matches = vLogs.filter(log =>
-        log.services.some(s => {
-          if (!s.done) return false;
-          const sName = s.name.toLowerCase();
-          if (sName === target || sName.includes(target) || target.includes(sName)) return true;
-          return tokens.some(tok => sName.includes(tok));
-        })
-      );
-
-      if (matches.length === 0) return null;
-      return [...matches].sort((a, b) => {
         const cmpMileage = b.mileage - a.mileage;
         if (cmpMileage !== 0) return cmpMileage;
         return b.date.localeCompare(a.date);
@@ -1459,142 +1445,68 @@
       return value;
     }
 
-    function renderUpcomingDueItems() {
-      const active = getActiveVehicle();
-      const listEl = document.getElementById('upcoming-due-list');
-      const headingEl = document.getElementById('upcoming-heading');
-      const subtitleEl = document.getElementById('upcoming-subtitle');
+    /**
+     * Computes the active 10,000 km milestone mark using a ±800 km buffer.
+     * Example: 9,586 km is within 800 km of 10,000 km -> mark is 10,000 km.
+     * Once past 10,800 km -> moves to 20,000 km (ignoring missed 10k items).
+     */
+    function computeActiveMilestoneMark(latestMileage) {
+      const step = MILESTONE_STEP_KM;
+      const buf = MILESTONE_BUFFER_KM;
+      const nearest = Math.round(latestMileage / step) * step;
 
-      headingEl.textContent = `Upcoming Due Items (${active.name})`;
-      const schedule = state.schedules[active.id];
-
-      if (!schedule || !Array.isArray(schedule.items) || schedule.items.length === 0) {
-        subtitleEl.textContent = `No schedule imported for ${active.name} yet. Paste or upload a motolog-schedule-v1 JSON.`;
-        listEl.innerHTML = '';
-        return;
+      if (latestMileage < step - buf) {
+        return step;
       }
+      if (Math.abs(latestMileage - nearest) <= buf) {
+        return Math.max(step, nearest);
+      }
+      if (latestMileage > nearest + buf) {
+        return nearest + step;
+      }
+      return Math.max(step, nearest);
+    }
 
-      const vLogs = state.logs.filter(l => l.vehicleId === active.id);
+    function renderMilestoneChecklist() {
+      const active = getActiveVehicle();
+      const headingEl = document.getElementById('milestone-heading');
+      const contextEl = document.getElementById('milestone-context');
+      const listEl = document.getElementById('milestone-items-list');
+
       const latestLog = getLatestLogForVehicle(active.id, state.logs);
       const latestMileage = latestLog ? latestLog.mileage : 0;
-      const now = new Date();
-      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const mark = computeActiveMilestoneMark(latestMileage);
 
-      const forecasts = [];
-      for (const row of schedule.items) {
-        const intervalKm = convertIntervalToActiveUnit(row.mileageInterval, schedule.unit);
-        const intervalMonths = row.monthsInterval;
-        if (!intervalKm && !intervalMonths) continue;
+      headingEl.textContent = `${mark.toLocaleString()} ${state.settings.unit}`;
+      contextEl.textContent = latestLog
+        ? `${active.name} · last ${latestMileage.toLocaleString()} ${state.settings.unit}`
+        : `${active.name}`;
 
-        const lastMatch = findLastDoneLogForItem(active.id, row.item, state.logs);
-        let status = 'no-log';
-        let urgencyScore = 999999999;
-        let detailText = '';
-        let dueMileageText = '';
-
-        if (intervalKm) {
-          const baseKm = lastMatch ? lastMatch.mileage : latestMileage;
-          const dueKm = baseKm + intervalKm;
-          const remKm = dueKm - latestMileage;
-          dueMileageText = formatDistance(dueKm);
-
-          if (!lastMatch && vLogs.length === 0) {
-            status = 'no-log';
-            detailText = `Every ${formatDistance(intervalKm)}`;
-          } else if (remKm <= 0) {
-            status = 'due';
-            urgencyScore = remKm;
-            detailText = `${formatDistance(Math.abs(remKm))} over`;
-          } else if (remKm <= intervalKm * 0.15) {
-            status = 'soon';
-            urgencyScore = remKm;
-            detailText = `${formatDistance(remKm)} left`;
-          } else {
-            status = 'ok';
-            urgencyScore = remKm;
-            detailText = `${formatDistance(remKm)} left`;
-          }
-        }
-
-        if (intervalMonths && lastMatch) {
-          const baseDate = parseISODateToLocal(lastMatch.date);
-          if (baseDate) {
-            const dueDate = addMonthsToDate(baseDate, intervalMonths);
-            const daysRem = Math.round((dueDate - todayStart) / (1000 * 60 * 60 * 24));
-            const dateLabel = formatDateObjectShort(dueDate);
-            if (daysRem < 0) {
-              status = 'due';
-              urgencyScore = Math.min(urgencyScore, daysRem * 200);
-              detailText = detailText ? `${detailText} · ${dateLabel}` : `${Math.abs(daysRem)}d overdue`;
-            } else if (daysRem <= 14 && status !== 'due') {
-              status = 'soon';
-              urgencyScore = Math.min(urgencyScore, daysRem * 200);
-              detailText = detailText ? `${detailText} · ${dateLabel}` : `${daysRem}d left`;
-            } else if (!detailText) {
-              status = 'ok';
-              urgencyScore = daysRem * 200;
-              detailText = `Due ${dateLabel}`;
-            }
-          }
-        } else if (!intervalKm && intervalMonths) {
-          status = 'no-log';
-          detailText = `Every ${intervalMonths} mo`;
-        }
-
-        forecasts.push({
-          item: row.item,
-          action: row.action,
-          status,
-          urgencyScore,
-          detailText,
-          dueMileageText
-        });
-      }
-
-      if (forecasts.length === 0) {
-        subtitleEl.textContent = `Schedule has ${schedule.items.length} items, but none have mileage or month intervals set.`;
-        listEl.innerHTML = '';
+      const schedule = state.schedules[active.id];
+      if (!schedule || !Array.isArray(schedule.items) || schedule.items.length === 0) {
+        listEl.innerHTML = `<li class="text-slate-400 italic list-none -ml-4">No schedule imported yet.</li>`;
         return;
       }
 
-      const orderRank = { due: 0, soon: 1, ok: 2, 'no-log': 3 };
-      forecasts.sort((a, b) => {
-        const rDiff = (orderRank[a.status] ?? 9) - (orderRank[b.status] ?? 9);
-        if (rDiff !== 0) return rDiff;
-        return a.urgencyScore - b.urgencyScore;
-      });
+      const itemsForMark = schedule.items
+        .filter(row => {
+          if (!row?.item || isOilOrFilterItem(row.item)) return false;
+          const interval = convertIntervalToActiveUnit(row.mileageInterval, schedule.unit);
+          if (!interval) return false;
+          return mark % interval === 0;
+        })
+        .map(row => row.item);
 
-      const dueCount = forecasts.filter(f => f.status === 'due').length;
-      const soonCount = forecasts.filter(f => f.status === 'soon').length;
-      subtitleEl.textContent = `${schedule.vehicleName || active.name} · ${dueCount} due now, ${soonCount} soon (showing top 6)`;
+      const uniqueItems = Array.from(new Set(itemsForMark));
 
-      listEl.innerHTML = forecasts.slice(0, 6).map(f => {
-        const badgeClass = f.status === 'due'
-          ? 'bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300 border-red-200 dark:border-red-500/30'
-          : f.status === 'soon'
-            ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-500/30'
-            : f.status === 'ok'
-              ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
+      if (uniqueItems.length === 0) {
+        listEl.innerHTML = `<li class="text-slate-400 italic list-none -ml-4">No extra items at this mark.</li>`;
+        return;
+      }
 
-        const badgeText = f.status === 'due' ? 'Due Now' : f.status === 'soon' ? 'Soon' : f.status === 'ok' ? 'On Track' : 'Scheduled';
-
-        return `
-          <div class="p-3 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 flex flex-col justify-between gap-1.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHTML(f.item)}</div>
-                ${f.dueMileageText ? `<div class="text-[11px] font-semibold text-amber-700 dark:text-amber-300 mt-0.5">Target: ${escapeHTML(f.dueMileageText)}</div>` : ''}
-              </div>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
-              <span>Action: <strong class="text-slate-700 dark:text-slate-200">${escapeHTML(f.action)}</strong></span>
-              <span class="truncate">${escapeHTML(f.detailText)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
+      listEl.innerHTML = uniqueItems
+        .map(name => `<li class="truncate">${escapeHTML(name)}</li>`)
+        .join('');
     }
 
     // Schedule Importer Modal Handlers
@@ -2120,7 +2032,7 @@
       log.services[serviceIndex].done = !log.services[serviceIndex].done;
       saveLogsToStorage();
       renderSummaryCards();
-      renderUpcomingDueItems();
+      renderMilestoneChecklist();
       renderTable();
     }
 

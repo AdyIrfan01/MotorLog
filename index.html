@@ -242,6 +242,26 @@
       </div>
     </section>
 
+    <!-- 1b. Upcoming Due Items (From Imported motolog-schedule-v1) -->
+    <section aria-label="Upcoming Scheduled Items" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card space-y-3 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="upcoming-heading" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Upcoming Due Items</h2>
+          <p id="upcoming-subtitle" class="text-xs text-slate-500 dark:text-slate-400">
+            Import a <code class="font-mono text-amber-700 dark:text-amber-300">motolog-schedule-v1</code> JSON to forecast upcoming items.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openScheduleImporterModal()"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-bold transition cursor-pointer self-start sm:self-auto"
+        >
+          <span>Import Schedule</span>
+        </button>
+      </div>
+      <div id="upcoming-due-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </section>
+
     <!-- 2. Search, Filter, Sort & Data Toolbar -->
     <section aria-label="Search and Filter Controls" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card space-y-3 min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -305,6 +325,20 @@
 
         <button
           type="button"
+          onclick="openScheduleImporterModal()"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Schedule</span>
+        </button>
+
+        <button
+          type="button"
           onclick="exportToCSV()"
           class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
         >
@@ -334,7 +368,7 @@
           type="button"
           id="import-json-btn"
           onclick="triggerImportJSON()"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 hover:bg-amber-100/80 dark:hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-semibold transition cursor-pointer"
+          class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 hover:bg-amber-100/80 dark:hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-semibold transition cursor-pointer"
         >
           <svg class="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -428,6 +462,111 @@
       <span>Stored locally in your browser.</span>
     </div>
   </footer>
+
+  <!-- =====================================================================
+       MODAL 0: SCHEDULE IMPORTER MODAL (motolog-schedule-v1)
+       ===================================================================== -->
+  <div
+    id="schedule-modal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="schedule-modal-title"
+  >
+    <div class="min-h-screen px-3 sm:px-4 py-4 sm:py-6 flex items-end sm:items-center justify-center">
+      <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" onclick="closeScheduleImporterModal()"></div>
+
+      <div class="relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-modal overflow-hidden modal-panel z-10">
+        <div class="bg-slate-900 dark:bg-slate-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
+          <div>
+            <h2 id="schedule-modal-title" class="text-base sm:text-lg font-bold">Schedule Importer</h2>
+            <p id="schedule-modal-subtitle" class="text-[11px] sm:text-xs text-slate-400">Paste or upload motolog-schedule-v1 JSON</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeScheduleImporterModal()"
+            class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"
+            aria-label="Close schedule importer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+          <div id="schedule-error-box" class="hidden rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 dark:text-red-300 font-medium"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="schedule-json-textarea" class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              JSON Payload
+            </label>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="triggerScheduleFileInput()"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+              >
+                Upload .json
+              </button>
+              <button
+                type="button"
+                onclick="previewScheduleJSON()"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 dark:bg-slate-700 text-xs font-semibold text-amber-300 hover:bg-slate-700 cursor-pointer"
+              >
+                Preview
+              </button>
+              <input
+                type="file"
+                id="schedule-file-input"
+                accept=".json,application/json"
+                onchange="handleScheduleFileUpload(event)"
+                class="hidden"
+              />
+            </div>
+          </div>
+
+          <textarea
+            id="schedule-json-textarea"
+            rows="9"
+            placeholder='{"schema":"motolog-schedule-v1","unit":"km","vehicleType":"car","vehicleName":"Proton S70","items":[...]}'
+            class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+          ></textarea>
+
+          <div id="schedule-preview-box" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-3 space-y-2">
+            <div id="schedule-preview-summary" class="text-xs font-bold text-slate-700 dark:text-slate-200"></div>
+            <div id="schedule-preview-list" class="max-h-44 overflow-y-auto divide-y divide-slate-200/70 dark:divide-slate-700/70 text-xs"></div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="clearActiveVehicleSchedule()"
+              class="px-3.5 py-2 rounded-xl border border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/15 hover:bg-red-100 text-red-700 dark:text-red-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Clear Schedule
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="closeScheduleImporterModal()"
+                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onclick="saveScheduleFromModal()"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer"
+              >
+                Save to Vehicle
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        MODAL 1: ADD / EDIT MAINTENANCE ENTRY MODAL
@@ -653,7 +792,6 @@
 
           <!-- Appearance: Sun / Moon Switch + Unit & Currency -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <!-- Dark Mode Sun / Moon Switch -->
             <div>
               <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Theme</span>
               <button
@@ -666,7 +804,6 @@
                 class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
               >
                 <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
-                  <!-- Sun icon -->
                   <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="4"></circle>
                     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l-1.41 1.41"></path>
@@ -675,7 +812,6 @@
                 </span>
                 <span id="theme-switch-track" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-slate-300 dark:bg-amber-500 transition-colors">
                   <span id="theme-switch-thumb" class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white text-slate-900 shadow transform translate-x-0.5 dark:translate-x-4 transition-transform">
-                    <!-- Moon icon inside thumb when dark -->
                     <svg id="theme-moon-icon" class="hidden w-2.5 h-2.5 text-slate-900" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
@@ -684,7 +820,6 @@
               </button>
             </div>
 
-            <!-- Distance Unit -->
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Distance Unit</label>
               <div class="grid grid-cols-2 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Distance Unit">
@@ -707,7 +842,6 @@
               </div>
             </div>
 
-            <!-- Currency -->
             <div>
               <label for="modal-currency-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Currency</label>
               <select
@@ -749,7 +883,6 @@
             <div id="draft-vehicles-container" class="space-y-2.5"></div>
           </div>
 
-          <!-- Footer: Cancel, Reset Logs (triggers confirmation modal), Save Settings -->
           <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
@@ -836,6 +969,7 @@
       LEGACY_SETTINGS_V3: 'motolog_settings_v3',
       LEGACY_SETTINGS_V2: 'motolog_settings_v2',
       LEGACY_SETTINGS_V1: 'motolog_settings_v1',
+      SCHEDULES: 'motolog_vehicle_schedules_v1',
       CUSTOM_ITEMS: 'motolog_custom_checklist_items_v1',
       THEME: 'motolog_theme_v1'
     };
@@ -868,6 +1002,7 @@
 
     let state = {
       logs: [],
+      schedules: {}, // { [vehicleId]: { unit, vehicleType, vehicleName, items: [...] } }
       customItems: [],
       activeVehicleId: 'moto',
       darkMode: false,
@@ -968,6 +1103,61 @@
       return getDefaultVehicles();
     }
 
+    function parseAndNormalizeSchedule(parsed, fallbackUnit = 'km', fallbackType = 'moto', fallbackName = '') {
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('Schedule must be a JSON object.');
+      }
+      if (parsed.schema !== 'motolog-schedule-v1') {
+        throw new Error('Unsupported schema. Expected "motolog-schedule-v1".');
+      }
+      if (!Array.isArray(parsed.items) || parsed.items.length === 0) {
+        throw new Error('Schedule must include a non-empty "items" array.');
+      }
+
+      const unit = parsed.unit === 'mi' ? 'mi' : (parsed.unit === 'km' ? 'km' : fallbackUnit);
+      const vehicleType = parsed.vehicleType === 'car' ? 'car' : (parsed.vehicleType === 'moto' ? 'moto' : fallbackType);
+      const vehicleName = String(parsed.vehicleName || fallbackName || '').trim();
+
+      const items = parsed.items
+        .map((row, idx) => {
+          const itemLabel = String(row?.item || '').trim();
+          if (!itemLabel) return null;
+          const rawMileage = row?.mileageInterval;
+          const rawMonths = row?.monthsInterval;
+          const mileageInterval = (rawMileage === null || rawMileage === undefined || rawMileage === '')
+            ? null
+            : (Number.isFinite(Number(rawMileage)) && Number(rawMileage) > 0 ? Math.round(Number(rawMileage)) : null);
+          const monthsInterval = (rawMonths === null || rawMonths === undefined || rawMonths === '')
+            ? null
+            : (Number.isFinite(Number(rawMonths)) && Number(rawMonths) > 0 ? Math.round(Number(rawMonths)) : null);
+
+          const actionRaw = String(row?.action || 'I').trim().toUpperCase();
+          const action = ['R', 'I', 'C', 'L'].includes(actionRaw) ? actionRaw : 'I';
+
+          return {
+            id: String(row?.id || `item-${idx + 1}`).trim() || `item-${idx + 1}`,
+            item: itemLabel,
+            action,
+            mileageInterval,
+            monthsInterval,
+            notes: typeof row?.notes === 'string' ? row.notes.trim() : ''
+          };
+        })
+        .filter(Boolean);
+
+      if (items.length === 0) {
+        throw new Error('No valid items with an "item" name were found.');
+      }
+
+      return {
+        schema: 'motolog-schedule-v1',
+        unit,
+        vehicleType,
+        vehicleName,
+        items
+      };
+    }
+
     function loadFromStorage() {
       const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
       state.darkMode = savedTheme === 'dark';
@@ -994,6 +1184,14 @@
       } else {
         state.settings.vehicles = getDefaultVehicles();
         state.activeVehicleId = state.settings.vehicles[0].id;
+      }
+
+      const savedSchedulesRaw = localStorage.getItem(STORAGE_KEYS.SCHEDULES);
+      if (savedSchedulesRaw) {
+        const parsedSchedules = JSON.parse(savedSchedulesRaw);
+        if (parsedSchedules && typeof parsedSchedules === 'object') {
+          state.schedules = parsedSchedules;
+        }
       }
 
       const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_ITEMS);
@@ -1049,6 +1247,10 @@
       localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
     }
 
+    function saveSchedulesToStorage() {
+      localStorage.setItem(STORAGE_KEYS.SCHEDULES, JSON.stringify(state.schedules));
+    }
+
     function saveSettingsToStorage() {
       const payload = {
         unit: state.settings.unit,
@@ -1080,6 +1282,15 @@
         ? [...SHARED_CHECKLIST_ITEMS, ...CAR_SPECIFIC_ITEMS]
         : [...SHARED_CHECKLIST_ITEMS, ...MOTO_SPECIFIC_ITEMS];
 
+      const activeSchedule = state.schedules[state.activeVehicleId];
+      if (activeSchedule?.items) {
+        activeSchedule.items.forEach(s => {
+          if (s.item && !base.some(existing => existing.toLowerCase() === s.item.toLowerCase())) {
+            base.push(s.item);
+          }
+        });
+      }
+
       state.customItems.forEach(item => {
         if (!base.some(existing => existing.toLowerCase() === item.toLowerCase())) {
           base.push(item);
@@ -1095,6 +1306,11 @@
         ...CAR_SPECIFIC_ITEMS,
         ...state.customItems
       ]);
+      Object.values(state.schedules).forEach(sch => {
+        (sch?.items || []).forEach(s => {
+          if (s.item) all.add(s.item);
+        });
+      });
       return Array.from(all);
     }
 
@@ -1128,7 +1344,8 @@
       const active = getActiveVehicle();
       const metaEl = document.getElementById('active-vehicle-meta');
       if (active && metaEl) {
-        metaEl.textContent = `Oil interval: ${formatDistance(active.oilInterval)} · Oil timer: ${active.oilTimerMonths} mo`;
+        const schCount = state.schedules[active.id]?.items?.length || 0;
+        metaEl.textContent = `Oil interval: ${formatDistance(active.oilInterval)} · Oil timer: ${active.oilTimerMonths} mo${schCount ? ` · ${schCount} scheduled items` : ''}`;
       }
       document.getElementById('form-unit-label').textContent = state.settings.unit;
       document.getElementById('form-currency-label').textContent = state.settings.currency;
@@ -1198,6 +1415,7 @@
     function renderAll() {
       populateServiceFilterDropdown();
       renderSummaryCards();
+      renderUpcomingDueItems();
       renderTable();
     }
 
@@ -1209,6 +1427,292 @@
         if (cmpMileage !== 0) return cmpMileage;
         return b.date.localeCompare(a.date);
       })[0];
+    }
+
+    function findLastDoneLogForItem(vehicleId, itemName, allLogs) {
+      const target = itemName.toLowerCase();
+      const tokens = target.split(/[^a-z0-9]+/).filter(t => t.length >= 4);
+      const vLogs = allLogs.filter(l => l.vehicleId === vehicleId);
+
+      const matches = vLogs.filter(log =>
+        log.services.some(s => {
+          if (!s.done) return false;
+          const sName = s.name.toLowerCase();
+          if (sName === target || sName.includes(target) || target.includes(sName)) return true;
+          return tokens.some(tok => sName.includes(tok));
+        })
+      );
+
+      if (matches.length === 0) return null;
+      return [...matches].sort((a, b) => {
+        const cmpMileage = b.mileage - a.mileage;
+        if (cmpMileage !== 0) return cmpMileage;
+        return b.date.localeCompare(a.date);
+      })[0];
+    }
+
+    function convertIntervalToActiveUnit(value, scheduleUnit) {
+      if (!Number.isFinite(value) || value <= 0) return null;
+      if (scheduleUnit === state.settings.unit) return value;
+      if (scheduleUnit === 'mi' && state.settings.unit === 'km') return Math.round(value * 1.60934);
+      if (scheduleUnit === 'km' && state.settings.unit === 'mi') return Math.round(value / 1.60934);
+      return value;
+    }
+
+    function renderUpcomingDueItems() {
+      const active = getActiveVehicle();
+      const listEl = document.getElementById('upcoming-due-list');
+      const headingEl = document.getElementById('upcoming-heading');
+      const subtitleEl = document.getElementById('upcoming-subtitle');
+
+      headingEl.textContent = `Upcoming Due Items (${active.name})`;
+      const schedule = state.schedules[active.id];
+
+      if (!schedule || !Array.isArray(schedule.items) || schedule.items.length === 0) {
+        subtitleEl.textContent = `No schedule imported for ${active.name} yet. Paste or upload a motolog-schedule-v1 JSON.`;
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const vLogs = state.logs.filter(l => l.vehicleId === active.id);
+      const latestLog = getLatestLogForVehicle(active.id, state.logs);
+      const latestMileage = latestLog ? latestLog.mileage : 0;
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const forecasts = [];
+      for (const row of schedule.items) {
+        const intervalKm = convertIntervalToActiveUnit(row.mileageInterval, schedule.unit);
+        const intervalMonths = row.monthsInterval;
+        if (!intervalKm && !intervalMonths) continue;
+
+        const lastMatch = findLastDoneLogForItem(active.id, row.item, state.logs);
+        let status = 'no-log';
+        let urgencyScore = 999999999;
+        let detailText = '';
+        let dueMileageText = '';
+
+        if (intervalKm) {
+          const baseKm = lastMatch ? lastMatch.mileage : latestMileage;
+          const dueKm = baseKm + intervalKm;
+          const remKm = dueKm - latestMileage;
+          dueMileageText = formatDistance(dueKm);
+
+          if (!lastMatch && vLogs.length === 0) {
+            status = 'no-log';
+            detailText = `Every ${formatDistance(intervalKm)}`;
+          } else if (remKm <= 0) {
+            status = 'due';
+            urgencyScore = remKm;
+            detailText = `${formatDistance(Math.abs(remKm))} over`;
+          } else if (remKm <= intervalKm * 0.15) {
+            status = 'soon';
+            urgencyScore = remKm;
+            detailText = `${formatDistance(remKm)} left`;
+          } else {
+            status = 'ok';
+            urgencyScore = remKm;
+            detailText = `${formatDistance(remKm)} left`;
+          }
+        }
+
+        if (intervalMonths && lastMatch) {
+          const baseDate = parseISODateToLocal(lastMatch.date);
+          if (baseDate) {
+            const dueDate = addMonthsToDate(baseDate, intervalMonths);
+            const daysRem = Math.round((dueDate - todayStart) / (1000 * 60 * 60 * 24));
+            const dateLabel = formatDateObjectShort(dueDate);
+            if (daysRem < 0) {
+              status = 'due';
+              urgencyScore = Math.min(urgencyScore, daysRem * 200);
+              detailText = detailText ? `${detailText} · ${dateLabel}` : `${Math.abs(daysRem)}d overdue`;
+            } else if (daysRem <= 14 && status !== 'due') {
+              status = 'soon';
+              urgencyScore = Math.min(urgencyScore, daysRem * 200);
+              detailText = detailText ? `${detailText} · ${dateLabel}` : `${daysRem}d left`;
+            } else if (!detailText) {
+              status = 'ok';
+              urgencyScore = daysRem * 200;
+              detailText = `Due ${dateLabel}`;
+            }
+          }
+        } else if (!intervalKm && intervalMonths) {
+          status = 'no-log';
+          detailText = `Every ${intervalMonths} mo`;
+        }
+
+        forecasts.push({
+          item: row.item,
+          action: row.action,
+          status,
+          urgencyScore,
+          detailText,
+          dueMileageText
+        });
+      }
+
+      if (forecasts.length === 0) {
+        subtitleEl.textContent = `Schedule has ${schedule.items.length} items, but none have mileage or month intervals set.`;
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const orderRank = { due: 0, soon: 1, ok: 2, 'no-log': 3 };
+      forecasts.sort((a, b) => {
+        const rDiff = (orderRank[a.status] ?? 9) - (orderRank[b.status] ?? 9);
+        if (rDiff !== 0) return rDiff;
+        return a.urgencyScore - b.urgencyScore;
+      });
+
+      const dueCount = forecasts.filter(f => f.status === 'due').length;
+      const soonCount = forecasts.filter(f => f.status === 'soon').length;
+      subtitleEl.textContent = `${schedule.vehicleName || active.name} · ${dueCount} due now, ${soonCount} soon (showing top 6)`;
+
+      listEl.innerHTML = forecasts.slice(0, 6).map(f => {
+        const badgeClass = f.status === 'due'
+          ? 'bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300 border-red-200 dark:border-red-500/30'
+          : f.status === 'soon'
+            ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-500/30'
+            : f.status === 'ok'
+              ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
+
+        const badgeText = f.status === 'due' ? 'Due Now' : f.status === 'soon' ? 'Soon' : f.status === 'ok' ? 'On Track' : 'Scheduled';
+
+        return `
+          <div class="p-3 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 flex flex-col justify-between gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHTML(f.item)}</div>
+                ${f.dueMileageText ? `<div class="text-[11px] font-semibold text-amber-700 dark:text-amber-300 mt-0.5">Target: ${escapeHTML(f.dueMileageText)}</div>` : ''}
+              </div>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
+              <span>Action: <strong class="text-slate-700 dark:text-slate-200">${escapeHTML(f.action)}</strong></span>
+              <span class="truncate">${escapeHTML(f.detailText)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Schedule Importer Modal Handlers
+    function openScheduleImporterModal() {
+      const active = getActiveVehicle();
+      document.getElementById('schedule-error-box').classList.add('hidden');
+      document.getElementById('schedule-modal-subtitle').textContent = `Target vehicle: ${active.name} (${active.type === 'car' ? 'Car' : 'Motorbike'})`;
+
+      const existing = state.schedules[active.id];
+      const textarea = document.getElementById('schedule-json-textarea');
+      if (existing) {
+        textarea.value = JSON.stringify(existing, null, 2);
+        previewScheduleJSON();
+      } else {
+        textarea.value = '';
+        document.getElementById('schedule-preview-box').classList.add('hidden');
+      }
+
+      document.getElementById('schedule-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeScheduleImporterModal() {
+      document.getElementById('schedule-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function triggerScheduleFileInput() {
+      const input = document.getElementById('schedule-file-input');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    async function handleScheduleFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        document.getElementById('schedule-json-textarea').value = text;
+        previewScheduleJSON();
+      } catch (err) {
+        showScheduleError('Could not read the selected JSON file.');
+      }
+    }
+
+    function showScheduleError(msg) {
+      const box = document.getElementById('schedule-error-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function previewScheduleJSON() {
+      const active = getActiveVehicle();
+      const errorBox = document.getElementById('schedule-error-box');
+      errorBox.classList.add('hidden');
+
+      const rawText = (document.getElementById('schedule-json-textarea').value || '').trim();
+      if (!rawText) {
+        showScheduleError('Paste a motolog-schedule-v1 JSON payload first.');
+        return null;
+      }
+
+      try {
+        const parsed = JSON.parse(rawText);
+        const normalized = parseAndNormalizeSchedule(parsed, state.settings.unit, active.type, active.name);
+
+        const previewBox = document.getElementById('schedule-preview-box');
+        const summaryEl = document.getElementById('schedule-preview-summary');
+        const listEl = document.getElementById('schedule-preview-list');
+
+        summaryEl.textContent = `Valid schedule: ${normalized.items.length} item(s) · Unit: ${normalized.unit} · Type: ${normalized.vehicleType}`;
+        listEl.innerHTML = normalized.items.map(it => {
+          const parts = [];
+          if (it.mileageInterval) parts.push(`${it.mileageInterval.toLocaleString()} ${normalized.unit}`);
+          if (it.monthsInterval) parts.push(`${it.monthsInterval} mo`);
+          const intervalLabel = parts.length ? parts.join(' / ') : 'Manual / Notes';
+          return `
+            <div class="py-1.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-semibold text-slate-900 dark:text-white">${escapeHTML(it.item)}</span>
+                <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${escapeHTML(it.action)}</span>
+              </div>
+              <span class="text-slate-500 dark:text-slate-400 shrink-0">${escapeHTML(intervalLabel)}</span>
+            </div>
+          `;
+        }).join('');
+
+        previewBox.classList.remove('hidden');
+        return normalized;
+      } catch (err) {
+        document.getElementById('schedule-preview-box').classList.add('hidden');
+        showScheduleError(err.message || 'Invalid schedule JSON.');
+        return null;
+      }
+    }
+
+    function saveScheduleFromModal() {
+      const normalized = previewScheduleJSON();
+      if (!normalized) return;
+
+      const active = getActiveVehicle();
+      state.schedules[active.id] = normalized;
+      saveSchedulesToStorage();
+      syncSettingsUI();
+      closeScheduleImporterModal();
+      renderAll();
+      showNotification(`Imported ${normalized.items.length} schedule items for ${active.name}.`, 'success');
+    }
+
+    function clearActiveVehicleSchedule() {
+      const active = getActiveVehicle();
+      delete state.schedules[active.id];
+      saveSchedulesToStorage();
+      syncSettingsUI();
+      closeScheduleImporterModal();
+      renderAll();
+      showNotification(`Cleared schedule for ${active.name}.`, 'info');
     }
 
     function computeOilMileageForVehicle(vehicle, allLogs) {
@@ -1258,7 +1762,6 @@
       const active = getActiveVehicle();
       const scopedLogs = getScopedLogs();
 
-      // Card 1: Oil Change Mileage Reminder
       const oilMileageCard = document.getElementById('oil-mileage-card');
       const oilMileageTitle = document.getElementById('stat-oil-mileage-title');
       const nextOilOdoEl = document.getElementById('stat-next-oil-odometer');
@@ -1297,7 +1800,6 @@
         }
       }
 
-      // Card 2: Total & Avg Spend
       const totalSpent = scopedLogs.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
       const avgCost = scopedLogs.length > 0 ? totalSpent / scopedLogs.length : 0;
       document.getElementById('stat-total-spent').textContent = formatMoney(totalSpent);
@@ -1305,13 +1807,11 @@
         ? `Avg: ${formatMoney(avgCost)}`
         : 'Avg: ' + formatMoney(0);
 
-      // Card 3: Logs & Checklist Summary
       const completedItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.filter(s => s.done).length, 0);
       const totalItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.length, 0);
       document.getElementById('stat-log-count').textContent = String(scopedLogs.length);
       document.getElementById('stat-checklist-summary').textContent = `${completedItemsCount}/${totalItemsCount} items done`;
 
-      // Card 4: Date-Based Oil Timer
       const oilCard = document.getElementById('oil-reminder-card');
       const oilTitleEl = document.getElementById('stat-oil-card-title');
       const nextOilDateEl = document.getElementById('stat-next-oil-date');
@@ -1620,6 +2120,7 @@
       log.services[serviceIndex].done = !log.services[serviceIndex].done;
       saveLogsToStorage();
       renderSummaryCards();
+      renderUpcomingDueItems();
       renderTable();
     }
 
@@ -1894,7 +2395,7 @@
       showNotification(`Removed ${vehicle.name} entry from ${formatDisplayDate(target.date)}.`, 'info');
     }
 
-    // Settings Popup Modal Handlers (Multiple Vehicles)
+    // Settings Popup Modal Handlers
     function setSettingsDraftUnit(unit) {
       if (unit !== 'km' && unit !== 'mi') return;
       state.draftSettingsUnit = unit;
@@ -2108,7 +2609,6 @@
       showNotification('Saved settings.', 'success');
     }
 
-    // Two-step Reset Confirmation Modal Handlers
     function openConfirmResetModal() {
       document.getElementById('confirm-reset-modal').classList.remove('hidden');
     }
@@ -2132,7 +2632,7 @@
       try {
         const backupPayload = {
           app: 'MotoLog',
-          version: 4,
+          version: 5,
           exportedAt: new Date().toISOString(),
           theme: state.darkMode ? 'dark' : 'light',
           settings: {
@@ -2141,6 +2641,7 @@
             activeVehicleId: state.activeVehicleId,
             vehicles: state.settings.vehicles
           },
+          schedules: state.schedules,
           customItems: state.customItems,
           logs: state.logs
         };
@@ -2214,6 +2715,11 @@
           saveSettingsToStorage();
           syncVehicleDropdown();
           syncSettingsUI();
+        }
+
+        if (parsed?.schedules && typeof parsed.schedules === 'object') {
+          state.schedules = parsed.schedules;
+          saveSchedulesToStorage();
         }
 
         const validIds = new Set(state.settings.vehicles.map(v => v.id));
@@ -2332,6 +2838,7 @@
           closeConfirmResetModal();
           return;
         }
+        closeScheduleImporterModal();
         closeEntryModal();
         closeVehicleSettingsModal();
       }

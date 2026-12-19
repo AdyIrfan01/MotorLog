@@ -269,23 +269,24 @@
         </p>
       </div>
 
-      <!-- Card 3: Service Logs & Checklist -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between min-w-0">
+      <!-- Card 3: Roadtax (Due Date & 1-Year Countdown) -->
+      <div id="roadtax-card" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0">
         <div class="flex items-start justify-between gap-1.5">
           <div class="min-w-0">
-            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Service Logs</p>
-            <p id="stat-log-count" class="text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight">0</p>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Roadtax</p>
+            <p id="stat-roadtax-countdown" class="text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight truncate">—</p>
           </div>
           <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-              <path d="m9 14 2 2 4-4"></path>
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
           </div>
         </div>
-        <p id="stat-checklist-summary" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate">
-          0 items done
+        <p id="stat-roadtax-due-date" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate">
+          No roadtax log yet
         </p>
       </div>
 
@@ -860,22 +861,13 @@
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                 Your Vehicles (Cars &amp; Motorbikes)
               </label>
-              <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onclick="addDraftVehicle('moto')"
-                  class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 hover:bg-amber-200 dark:hover:bg-amber-500/30 text-amber-950 dark:text-amber-200 text-xs font-bold transition cursor-pointer"
-                >
-                  + Motorbike
-                </button>
-                <button
-                  type="button"
-                  onclick="addDraftVehicle('car')"
-                  class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-500/20 hover:bg-sky-200 dark:hover:bg-sky-500/30 text-sky-950 dark:text-sky-200 text-xs font-bold transition cursor-pointer"
-                >
-                  + Car
-                </button>
-              </div>
+              <button
+                type="button"
+                onclick="addDraftVehicle()"
+                class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition cursor-pointer"
+              >
+                + Add
+              </button>
             </div>
 
             <div id="draft-vehicles-container" class="space-y-2.5"></div>
@@ -995,7 +987,8 @@
       'Brake Fluid',
       'Engine Coolant',
       '12V Battery & Terminals',
-      'Tires (Tread & Sidewall)'
+      'Tires (Tread & Sidewall)',
+      'Roadtax Insurance'
     ];
 
     const MOTO_SPECIFIC_ITEMS = [
@@ -1446,6 +1439,28 @@
       })[0];
     }
 
+    function computeRoadtaxStatusForVehicle(vehicleId, allLogs) {
+      const roadtaxLogs = allLogs
+        .filter(log =>
+          log.vehicleId === vehicleId &&
+          log.services.some(s => s.done && s.name.toLowerCase().includes('roadtax'))
+        )
+        .sort((a, b) => b.date.localeCompare(a.date) || b.mileage - a.mileage);
+
+      if (roadtaxLogs.length === 0) return { hasData: false };
+
+      const lastDate = parseISODateToLocal(roadtaxLogs[0].date);
+      if (!lastDate) return { hasData: false };
+
+      const dueDate = addMonthsToDate(lastDate, 12);
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dueStart = new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate());
+      const daysRemaining = Math.round((dueStart - todayStart) / (1000 * 60 * 60 * 24));
+
+      return { hasData: true, dueDate, daysRemaining };
+    }
+
     function convertIntervalToActiveUnit(value, scheduleUnit) {
       if (!Number.isFinite(value) || value <= 0) return null;
       if (scheduleUnit === state.settings.unit) return value;
@@ -1454,11 +1469,6 @@
       return value;
     }
 
-    /**
-     * Next-up ±800 km rule:
-     * If latestMileage is within ±800 km of a 10k mark (e.g., 29,200–30,800 km),
-     * treat that mark as reached and advance to mark + 10,000 (40,000 km).
-     */
     function computeActiveMilestoneMark(latestMileage) {
       const step = MILESTONE_STEP_KM;
       const buf = MILESTONE_BUFFER_KM;
@@ -1754,10 +1764,34 @@
         ? `Avg: ${formatMoney(avgCost)}`
         : 'Avg: ' + formatMoney(0);
 
-      const completedItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.filter(s => s.done).length, 0);
-      const totalItemsCount = scopedLogs.reduce((acc, log) => acc + log.services.length, 0);
-      document.getElementById('stat-log-count').textContent = String(scopedLogs.length);
-      document.getElementById('stat-checklist-summary').textContent = `${completedItemsCount}/${totalItemsCount} items done`;
+      // Card 3: Roadtax (1-Year Countdown + Exact Due Date)
+      const roadtaxCard = document.getElementById('roadtax-card');
+      const roadtaxCountdownEl = document.getElementById('stat-roadtax-countdown');
+      const roadtaxDueDateEl = document.getElementById('stat-roadtax-due-date');
+      const roadtaxInfo = computeRoadtaxStatusForVehicle(active.id, state.logs);
+
+      if (!roadtaxInfo.hasData) {
+        roadtaxCountdownEl.textContent = '—';
+        roadtaxDueDateEl.textContent = 'No roadtax log yet';
+        roadtaxDueDateEl.className = 'text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate';
+        roadtaxCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0';
+      } else {
+        const dueStr = formatDateObjectShort(roadtaxInfo.dueDate);
+        roadtaxDueDateEl.textContent = `Due ${dueStr}`;
+        if (roadtaxInfo.daysRemaining < 0) {
+          roadtaxCountdownEl.textContent = `${Math.abs(roadtaxInfo.daysRemaining)}d over`;
+          roadtaxDueDateEl.className = 'text-[11px] sm:text-xs font-semibold text-red-600 dark:text-red-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate';
+          roadtaxCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border-2 border-red-300 dark:border-red-500/60 shadow-card flex flex-col justify-between transition min-w-0';
+        } else if (roadtaxInfo.daysRemaining <= 30) {
+          roadtaxCountdownEl.textContent = `${roadtaxInfo.daysRemaining}d left`;
+          roadtaxDueDateEl.className = 'text-[11px] sm:text-xs font-semibold text-amber-700 dark:text-amber-300 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate';
+          roadtaxCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 dark:border-amber-500/60 shadow-card flex flex-col justify-between transition min-w-0';
+        } else {
+          roadtaxCountdownEl.textContent = `${roadtaxInfo.daysRemaining}d left`;
+          roadtaxDueDateEl.className = 'text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 truncate';
+          roadtaxCard.className = 'bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col justify-between transition min-w-0';
+        }
+      }
 
       const oilCard = document.getElementById('oil-reminder-card');
       const oilTitleEl = document.getElementById('stat-oil-card-title');
@@ -2460,15 +2494,14 @@
       }
     }
 
-    function addDraftVehicle(type = 'moto') {
-      const isCar = type === 'car';
-      const count = state.draftVehicles.filter(v => v.type === type).length + 1;
+    function addDraftVehicle() {
+      const count = state.draftVehicles.length + 1;
       state.draftVehicles.push({
-        id: `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        type: isCar ? 'car' : 'moto',
-        name: isCar ? `Car ${count}` : `Motorbike ${count}`,
-        oilInterval: isCar ? 10000 : 3000,
-        oilTimerMonths: isCar ? 6 : 3
+        id: `veh-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'moto',
+        name: `Vehicle ${count}`,
+        oilInterval: 3000,
+        oilTimerMonths: 3
       });
       renderDraftVehiclesList();
     }

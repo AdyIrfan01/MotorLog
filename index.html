@@ -424,9 +424,15 @@
 
     <!-- 1b. Compact 10k Milestone Checklist (±800 km next-up rule, oil & filter excluded) -->
     <section aria-label="10k Milestone Checklist" class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3.5 border border-slate-200/90 dark:border-slate-800 shadow-card min-w-0">
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <div class="flex items-baseline gap-2 min-w-0">
-          <h2 id="milestone-heading" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">10,000 km</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <h2 id="milestone-heading" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Milestone</h2>
+          <select
+            id="milestone-select"
+            onchange="setSelectedMilestone(this.value)"
+            aria-label="Select service milestone"
+            class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-neutral-900 text-xs sm:text-sm font-bold text-amber-700 dark:text-yellow-300 focus:outline-none focus:border-amber-400 cursor-pointer"
+          ></select>
           <span id="milestone-context" class="text-[11px] text-slate-400 truncate"></span>
         </div>
         <button
@@ -434,7 +440,7 @@
           onclick="openScheduleImporterModal()"
           class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline shrink-0 cursor-pointer"
         >
-          Schedule
+          CSV Schedule
         </button>
       </div>
       <ul id="milestone-items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-4"></ul>
@@ -541,16 +547,16 @@
               onclick="closeDataModal(); openScheduleImporterModal();"
               class="flex-1 min-w-0 text-left px-2.5 py-2 rounded-lg hover:bg-amber-100/80 dark:hover:bg-amber-500/20 transition cursor-pointer"
             >
-              <div class="font-bold text-sm text-amber-950 dark:text-amber-200">Schedule Importer</div>
-              <div class="text-xs text-amber-800 dark:text-amber-300/80 mt-0.5">Paste or upload motolog-schedule-v1 JSON.</div>
+              <div class="font-bold text-sm text-amber-950 dark:text-amber-200">CSV Schedule Importer</div>
+              <div class="text-xs text-amber-800 dark:text-amber-300/80 mt-0.5">Paste or upload CSV (Service,Every,Start,Type).</div>
             </button>
             <button
               type="button"
-              onclick="downloadScheduleTemplate()"
+              onclick="downloadScheduleCSVTemplate()"
               class="px-3 py-2 rounded-lg border border-amber-400/60 bg-white dark:bg-neutral-900 hover:bg-amber-100 dark:hover:bg-neutral-800 text-amber-950 dark:text-yellow-300 text-xs font-bold transition cursor-pointer shrink-0 flex items-center"
-              title="Download standard motolog-schedule-v1 template JSON"
+              title="Download CSV schedule template"
             >
-              Template
+              CSV Template
             </button>
           </div>
 
@@ -604,7 +610,7 @@
         <div class="bg-slate-900 dark:bg-slate-950 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 id="schedule-modal-title" class="text-base sm:text-lg font-bold">Schedule Importer</h2>
-            <p id="schedule-modal-subtitle" class="text-[11px] sm:text-xs text-slate-400">Paste or upload motolog-schedule-v1 JSON</p>
+            <p id="schedule-modal-subtitle" class="text-[11px] sm:text-xs text-slate-400">Paste or upload CSV (Vehicle Name row + Service,Every,Start,Type)</p>
           </div>
           <button
             type="button"
@@ -623,22 +629,22 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label for="schedule-json-textarea" class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              JSON Payload
+              CSV Schedule
             </label>
             <div class="flex items-center gap-2">
               <button
                 type="button"
-                onclick="downloadScheduleTemplate()"
+                onclick="downloadScheduleCSVTemplate()"
                 class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
               >
-                Template
+                CSV Template
               </button>
               <button
                 type="button"
                 onclick="triggerScheduleFileInput()"
                 class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
               >
-                Upload .json
+                Upload .csv
               </button>
               <button
                 type="button"
@@ -650,7 +656,7 @@
               <input
                 type="file"
                 id="schedule-file-input"
-                accept=".json,application/json"
+                accept=".csv,text/csv,.json,application/json"
                 onchange="handleScheduleFileUpload(event)"
                 class="hidden"
               />
@@ -660,7 +666,7 @@
           <textarea
             id="schedule-json-textarea"
             rows="9"
-            placeholder='{"schema":"motolog-schedule-v1","unit":"km","vehicleType":"car","vehicleName":"Proton S70","items":[...]}'
+            placeholder='Vehicle Name,Proton S70 (1.5T 7DCT),,,\nService,Every,Start,Type\nPGO Fully Synthetic 5L,10k,10k,R'
             class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-neutral-950 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
           ></textarea>
 
@@ -1095,6 +1101,7 @@
       LEGACY_SETTINGS_V2: 'motolog_settings_v2',
       LEGACY_SETTINGS_V1: 'motolog_settings_v1',
       SCHEDULES: 'motolog_vehicle_schedules_v1',
+      RAW_CSV_SCHEDULES: 'motolog_vehicle_schedule_csv_v1',
       CUSTOM_ITEMS: 'motolog_custom_checklist_items_v1',
       THEME: 'motolog_theme_v1'
     };
@@ -1134,6 +1141,8 @@
     let state = {
       logs: [],
       schedules: {},
+      rawCsvSchedules: {},
+      selectedMilestoneByVehicle: {},
       customItems: [],
       activeVehicleId: 'moto',
       darkMode: false,
@@ -1311,6 +1320,151 @@
       };
     }
 
+    const ACTION_RANK_MAP = { C: 1, I: 1, L: 2, S: 2, R: 3 };
+
+    const DEFAULT_S70_CSV = [
+      'Vehicle Name,Proton S70 (1.5T 7DCT),,,',
+      'Service,Every,Start,Type',
+      'PGO Fully Synthetic 5L,10k,10k,R',
+      'Engine Oil Filter,10k,10k,R',
+      'Drain Plug Gasket,10k,10k,R',
+      'Windshield Cleaner,10k,10k,R',
+      'Engine Air Filter,20k,10k,R',
+      'Cabin Filter,20k,20k,R',
+      'Spark Plugs,40k,40k,R',
+      'Brake Fluid,40k,40k,R',
+      'Engine Coolant,60k,60k,R',
+      '7 DCT Transmission Oil,80k,80k,R',
+      'Drive Belt,100k,100k,R',
+      'Timing Belt,120k,120k,R'
+    ].join('\n');
+
+    function parseIntervalToken(val) {
+      if (val === null || val === undefined) return null;
+      const s = String(val).trim().toLowerCase();
+      if (!s || s === 'once' || s === '-') return null;
+      if (s.endsWith('k')) {
+        const n = Number(s.slice(0, -1));
+        return Number.isFinite(n) && n > 0 ? Math.round(n * 1000) : null;
+      }
+      const n = Number(s.replace(/,/g, ''));
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+    }
+
+    function parseCSVRow(line) {
+      const out = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          out.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseScheduleCSVText(csvText, fallbackUnit = 'km', fallbackType = 'car', fallbackName = '') {
+      const lines = String(csvText || '')
+        .replace(/^\uFEFF/, '')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (lines.length < 2) {
+        throw new Error('CSV must include a vehicle row and Service,Every,Start,Type header.');
+      }
+
+      let startIdx = 0;
+      let vehicleName = fallbackName;
+      const row0 = parseCSVRow(lines[0]);
+      if (row0[0]?.toLowerCase() === 'vehicle name') {
+        if (row0[1]) vehicleName = row0[1];
+        startIdx = 1;
+      }
+
+      if (startIdx >= lines.length) {
+        throw new Error('CSV is missing a header row.');
+      }
+
+      const header = parseCSVRow(lines[startIdx]).map(h => h.toLowerCase());
+      const idxService = header.indexOf('service');
+      const idxEvery = header.indexOf('every');
+      const idxStart = header.indexOf('start');
+      const idxType = header.indexOf('type');
+
+      if (idxService === -1) {
+        throw new Error('CSV header must include a "Service" column.');
+      }
+
+      const items = [];
+      for (let i = startIdx + 1; i < lines.length; i++) {
+        const cols = parseCSVRow(lines[i]);
+        const itemLabel = cols[idxService] || '';
+        if (!itemLabel) continue;
+
+        const everyRaw = idxEvery >= 0 ? cols[idxEvery] : '';
+        const startRaw = idxStart >= 0 ? cols[idxStart] : '';
+        const typeRaw = idxType >= 0 ? (cols[idxType] || 'I') : 'I';
+        const action = ['R', 'I', 'C', 'L', 'S'].includes(typeRaw.toUpperCase()) ? typeRaw.toUpperCase() : 'I';
+
+        const everyKm = parseIntervalToken(everyRaw);
+        const starts = String(startRaw || '')
+          .split(',')
+          .map(parseIntervalToken)
+          .filter(n => typeof n === 'number' && n > 0);
+
+        const mileageInterval = starts.length ? starts[0] : everyKm;
+        if (!mileageInterval && !everyKm) continue;
+
+        items.push({
+          id: `${itemLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_')}-${i}`,
+          item: itemLabel,
+          action,
+          everyInterval: everyKm,
+          starts: starts.length ? starts : (everyKm ? [everyKm] : []),
+          mileageInterval,
+          monthsInterval: null,
+          notes: everyKm ? `Every ${everyRaw || everyKm} (start ${startRaw || everyRaw})` : ''
+        });
+      }
+
+      if (items.length === 0) {
+        throw new Error('No valid service rows found in CSV.');
+      }
+
+      return {
+        schema: 'motolog-schedule-v1',
+        unit: fallbackUnit,
+        vehicleType: fallbackType,
+        vehicleName,
+        items
+      };
+    }
+
+    function downloadScheduleCSVTemplate() {
+      const active = getActiveVehicle();
+      const csvText = DEFAULT_S70_CSV.replace('Proton S70 (1.5T 7DCT)', active.name);
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const slug = active.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'vehicle';
+      link.setAttribute('href', url);
+      link.setAttribute('download', `${slug}-service-schedule.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showNotification(`Downloaded CSV schedule template for ${active.name}.`, 'success');
+    }
+
     function downloadScheduleTemplate() {
       try {
         const active = getActiveVehicle();
@@ -1371,6 +1525,14 @@
         }
       }
 
+      const savedRawCsv = localStorage.getItem(STORAGE_KEYS.RAW_CSV_SCHEDULES);
+      if (savedRawCsv) {
+        const parsedCsv = JSON.parse(savedRawCsv);
+        if (parsedCsv && typeof parsedCsv === 'object') {
+          state.rawCsvSchedules = parsedCsv;
+        }
+      }
+
       const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_ITEMS);
       if (savedCustom) {
         const parsedCustom = JSON.parse(savedCustom);
@@ -1426,6 +1588,7 @@
 
     function saveSchedulesToStorage() {
       localStorage.setItem(STORAGE_KEYS.SCHEDULES, JSON.stringify(state.schedules));
+      localStorage.setItem(STORAGE_KEYS.RAW_CSV_SCHEDULES, JSON.stringify(state.rawCsvSchedules));
     }
 
     function saveSettingsToStorage() {
@@ -1659,54 +1822,87 @@
     }
 
     function getActionBadgeHTML(action) {
-      const code = ['R', 'I', 'C', 'L'].includes(action) ? action : 'I';
+      const code = ['R', 'I', 'C', 'S', 'L'].includes(action) ? action : 'I';
       const styles = {
         R: 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border-amber-300/80 dark:border-amber-500/35',
         I: 'bg-sky-100 dark:bg-neutral-800 text-sky-900 dark:text-neutral-200 border-sky-300/80 dark:border-neutral-600',
         C: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border-emerald-300/80 dark:border-emerald-500/35',
+        S: 'bg-cyan-100 dark:bg-cyan-500/20 text-cyan-900 dark:text-cyan-300 border-cyan-300/80 dark:border-cyan-500/35',
         L: 'bg-slate-200 dark:bg-neutral-700 text-slate-800 dark:text-neutral-200 border-slate-300 dark:border-neutral-600'
       };
       return `<span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-extrabold border mr-1.5 align-middle ${styles[code]}">${code}</span>`;
     }
 
+    function getMilestoneOptions() {
+      const opts = [];
+      for (let km = 10000; km <= 300000; km += 10000) opts.push(km);
+      return opts;
+    }
+
+    function setSelectedMilestone(value) {
+      const active = getActiveVehicle();
+      const km = Number(value);
+      if (!Number.isFinite(km) || km <= 0) return;
+      state.selectedMilestoneByVehicle[active.id] = km;
+      renderMilestoneChecklist();
+    }
+
     function renderMilestoneChecklist() {
       const active = getActiveVehicle();
       const headingEl = document.getElementById('milestone-heading');
+      const selectEl = document.getElementById('milestone-select');
       const contextEl = document.getElementById('milestone-context');
       const listEl = document.getElementById('milestone-items-list');
 
       const latestLog = getLatestLogForVehicle(active.id, state.logs);
       const latestMileage = latestLog ? latestLog.mileage : 0;
-      const mark = computeActiveMilestoneMark(latestMileage);
+      const defaultMark = computeActiveMilestoneMark(latestMileage);
+      const selectedMark = Number(state.selectedMilestoneByVehicle[active.id]) || defaultMark;
 
-      headingEl.textContent = `${mark.toLocaleString()} ${state.settings.unit}`;
+      if (selectEl) {
+        selectEl.innerHTML = getMilestoneOptions().map(km =>
+          `<option value="${km}" ${km === selectedMark ? 'selected' : ''}>${km.toLocaleString()} ${state.settings.unit}</option>`
+        ).join('');
+      }
+
+      headingEl.textContent = 'Milestone';
       contextEl.textContent = latestLog
         ? `${active.name} · last ${latestMileage.toLocaleString()} ${state.settings.unit}`
         : `${active.name}`;
 
       const schedule = state.schedules[active.id];
       if (!schedule || !Array.isArray(schedule.items) || schedule.items.length === 0) {
-        listEl.innerHTML = `<li class="text-slate-400 italic list-none -ml-4">No schedule imported yet.</li>`;
+        listEl.innerHTML = `<li class="text-slate-400 italic list-none -ml-4">No CSV schedule imported yet.</li>`;
         return;
       }
 
-      const seen = new Set();
-      const itemsForMark = [];
+      const byService = new Map();
       for (const row of schedule.items) {
-        if (!row?.item || isOilOrFilterItem(row.item)) continue;
-        const interval = convertIntervalToActiveUnit(row.mileageInterval, schedule.unit);
-        if (!interval || mark % interval !== 0) continue;
+        if (!row?.item) continue;
+        const every = convertIntervalToActiveUnit(row.everyInterval || row.mileageInterval, schedule.unit);
+        const starts = Array.isArray(row.starts) && row.starts.length
+          ? row.starts.map(s => convertIntervalToActiveUnit(s, schedule.unit)).filter(Boolean)
+          : (every ? [every] : []);
+
+        if (!starts.length) continue;
+        const baseStart = starts[0];
+        const exactMatch = starts.includes(selectedMark);
+        const cycleMatch = typeof every === 'number' && every > 0 && selectedMark >= baseStart && (selectedMark - baseStart) % every === 0;
+        if (!exactMatch && !cycleMatch) continue;
+
+        const action = ['R', 'I', 'C', 'S', 'L'].includes(row.action) ? row.action : 'I';
         const key = row.item.toLowerCase();
-        if (seen.has(key)) continue;
-        seen.add(key);
-        itemsForMark.push({
-          item: row.item,
-          action: ['R', 'I', 'C', 'L'].includes(row.action) ? row.action : 'I'
-        });
+        const prev = byService.get(key);
+        const rank = ACTION_RANK_MAP[action] || 1;
+        const prevRank = prev ? (ACTION_RANK_MAP[prev.action] || 1) : 0;
+        if (!prev || rank > prevRank) {
+          byService.set(key, { item: row.item, action });
+        }
       }
 
+      const itemsForMark = Array.from(byService.values());
       if (itemsForMark.length === 0) {
-        listEl.innerHTML = `<li class="text-slate-400 italic list-none -ml-4">No extra items at this mark.</li>`;
+        listEl.innerHTML = `<li class="text-slate-400 italic list-none -ml-4">No scheduled items at this mark.</li>`;
         return;
       }
 
@@ -1730,14 +1926,18 @@
       document.getElementById('schedule-error-box').classList.add('hidden');
       document.getElementById('schedule-modal-subtitle').textContent = `Target vehicle: ${active.name} (${active.type === 'car' ? 'Car' : 'Motorbike'})`;
 
+      const rawCsv = state.rawCsvSchedules[active.id];
       const existing = state.schedules[active.id];
       const textarea = document.getElementById('schedule-json-textarea');
-      if (existing) {
+      if (rawCsv) {
+        textarea.value = rawCsv;
+        previewScheduleJSON();
+      } else if (existing) {
         textarea.value = JSON.stringify(existing, null, 2);
         previewScheduleJSON();
       } else {
-        textarea.value = '';
-        document.getElementById('schedule-preview-box').classList.add('hidden');
+        textarea.value = DEFAULT_S70_CSV.replace('Proton S70 (1.5T 7DCT)', active.name);
+        previewScheduleJSON();
       }
 
       document.getElementById('schedule-modal').classList.remove('hidden');
@@ -1786,8 +1986,13 @@
       }
 
       try {
-        const parsed = JSON.parse(rawText);
-        const normalized = parseAndNormalizeSchedule(parsed, state.settings.unit, active.type, active.name);
+        let normalized;
+        if (rawText.trim().startsWith('{')) {
+          const parsed = JSON.parse(rawText);
+          normalized = parseAndNormalizeSchedule(parsed, state.settings.unit, active.type, active.name);
+        } else {
+          normalized = parseScheduleCSVText(rawText, state.settings.unit, active.type, active.name);
+        }
 
         const previewBox = document.getElementById('schedule-preview-box');
         const summaryEl = document.getElementById('schedule-preview-summary');
@@ -1824,7 +2029,11 @@
       if (!normalized) return;
 
       const active = getActiveVehicle();
+      const rawText = (document.getElementById('schedule-json-textarea').value || '').trim();
       state.schedules[active.id] = normalized;
+      if (!rawText.startsWith('{')) {
+        state.rawCsvSchedules[active.id] = rawText;
+      }
       saveSchedulesToStorage();
       syncSettingsUI();
       closeScheduleImporterModal();
@@ -1835,6 +2044,7 @@
     function clearActiveVehicleSchedule() {
       const active = getActiveVehicle();
       delete state.schedules[active.id];
+      delete state.rawCsvSchedules[active.id];
       saveSchedulesToStorage();
       syncSettingsUI();
       closeScheduleImporterModal();
@@ -2790,6 +3000,7 @@
             vehicles: state.settings.vehicles
           },
           schedules: state.schedules,
+          rawCsvSchedules: state.rawCsvSchedules,
           customItems: state.customItems,
           logs: state.logs
         };
@@ -2867,6 +3078,9 @@
 
         if (parsed?.schedules && typeof parsed.schedules === 'object') {
           state.schedules = parsed.schedules;
+          if (parsed?.rawCsvSchedules && typeof parsed.rawCsvSchedules === 'object') {
+            state.rawCsvSchedules = parsed.rawCsvSchedules;
+          }
           saveSchedulesToStorage();
         }
 
